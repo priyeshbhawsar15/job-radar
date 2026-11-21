@@ -182,7 +182,12 @@ class NormalizationService:
                             existing_job.detail_enrichment_error_code = None
                     outcome = "re_observed"
 
-                    if not existing_job.description or not description_is_valid(existing_job.description, title=existing_job.title, board_name=scope_name or existing_job.company):
+                    # Re-enrich anything not already succeeded. A failed row can carry stale
+                    # stored text that a later validator accepts; counting it as success left
+                    # the row failed forever (never retried, never handed off).
+                    if (existing_job.detail_enrichment_status != "succeeded"
+                            or not existing_job.description
+                            or not description_is_valid(existing_job.description, title=existing_job.title, board_name=scope_name or existing_job.company)):
                         existing_job.detail_enrichment_status = "pending"
                         to_enrich[candidate_id] = (candidate_id, url_capped, company_capped, title_capped)
                     else:

@@ -246,3 +246,44 @@ def test_list_items_survive_cleaning_as_bullets():
     text = clean_html_to_text(raw)
     assert "• Design and build scalable backend services for the platform" in text
     assert "• Develop and maintain REST APIs used by many internal teams" in text
+
+
+@pytest.mark.asyncio
+async def test_reobserved_failed_row_with_valid_stale_text_is_reenriched(db_session: AsyncSession):
+    """A failed row whose stored text now passes validation used to be counted as
+    success without being re-enriched, staying failed forever (production 2026-11-21:
+    106 rows, e.g. Databricks gh_jid=7955601002)."""
+    from job_radar.services.normalization import compute_url_hash
+
+    sample = next(s for s in SAMPLES if "gh_jid=7955601002" in s["url"])
+    session_factory = async_sessionmaker(db_session.bind, expire_on_commit=False)
+    stale = (await replay(sample)).description
+    assert description_is_valid(stale, title=sample["title"], board_name="Databricks")
+    db_session.add_all([
+        Board(board_id="stale-dbx", name="Databricks", family="greenhouse", status="reviewed"),
+        PipelineRun(pipeline_id="stale-pipe", trigger="manual", status="running", total_boards=1),
+        BoardRun(board_run_id="stale-run", pipeline_id="stale-pipe", board_id="stale-dbx", stage="running", outcome="in_progress"),
+        CandidateJob(board_id="stale-dbx", title=sample["title"], company="Databricks", location="Bengaluru, India",
+                     public_apply_url=sample["url"], canonical_url_hash=compute_url_hash(sample["url"]),
+                     identity_key="stale-dbx-id", description=stale, detail_enrichment_status="failed",
+                     detail_enrichment_attempts=184, detail_enrichment_error_code="description_invalid"),
+    ])
+    await db_session.commit()
+    calls = []
+
+    class ReplayExtractor:
+        async def fetch_and_enrich(self, public_apply_url, board_name, title, **kwargs):
+            calls.append(public_apply_url)
+            return await replay({**sample, "url": public_apply_url, "title": title}, board_name=board_name)
+
+    service = NormalizationService(session_factory=session_factory, detail_extractor=ReplayExtractor())
+    candidate = ExtractedCandidate(title=sample["title"], company="Databricks", location="Bengaluru, India",
+                                   raw_url=sample["url"], fingerprint="stale-dbx-fp", extra_payload={})
+    result = await service.ingest_candidates("stale-dbx", "stale-run", [candidate], family="greenhouse",
+                                             provider_config=sample["cfg"])
+    async with session_factory() as session:
+        job = (await session.execute(select(CandidateJob).where(CandidateJob.board_id == "stale-dbx"))).scalar_one()
+    assert calls == [sample["url"]]
+    assert job.detail_enrichment_attempts == 185
+    assert job.detail_enrichment_status == "succeeded" and job.detail_enrichment_error_code is None
+    assert result.enrichment_succeeded == 1 and result.enrichment_failed == 0

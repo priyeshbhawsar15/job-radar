@@ -1,0 +1,1205 @@
+
+
+
+
+    
+        
+    
+             
+                
+                                                        
+                            
+        
+                                        
+                
+                                        
+                                        
+                    
+    
+        
+    
+                    
+    
+                
+    
+    
+                
+    
+        
+    
+                
+            
+    <!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" menu-type="visible" menu-toggleSide="right" menu-panelFrom="right" menu-panelEffect="over">
+    <head><meta name="csp-nonce-style" content="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a"/><meta name="csp-nonce-script" content="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a"/><meta name="avature.portal.id" content="21"/><meta name="avature.portal.name" content="Tesco Careers"/><meta name="avature.portal.urlPath" content="careers"/><meta name="avature.portal.lang" content="en_GB"/><meta name="avature.portal.page" content="JobDetail"/><meta name="avature.portallist.search" content/>
+                
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+                <script type='text/javascript' src='https://cdn.cookielaw.org/scripttemplates/otSDKStub.js' data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="019e0348-1b03-70f7-ab90-1eb569c52fbe" nonce="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a"></script>
+
+        <script type='text/javascript' nonce="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a">                function OptanonWrapper() { }
+        </script>        
+        <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, user-scalable=1" />
+
+        <script type='text/javascript'>            /**
+                * Reads the OptanonConsent cookie set by OneTrust.
+                * Since the portal shares the OneTrust domain script with the rest of
+                * the tesco.com domain, this cookie may already exist when the user
+                * arrives from another page that is not this portal.
+                *
+                * @returns {Object<string, boolean>|null} Map of category ID to consent
+                *                                          state, or null if no consent
+                *                                          has been recorded yet.
+            **/
+            function getOptanonConsentGroups() {
+                var cookies = document.cookie.split("; ");
+                var rawConsent = null;
+
+                for (var i = 0; i < cookies.length; i++) {
+                    if (cookies[i].indexOf("OptanonConsent=") === 0) {
+                        rawConsent = decodeURIComponent(cookies[i].substring("OptanonConsent=".length));
+                        break;
+                    }
+                }
+
+                if (!rawConsent) {
+                    return null;
+                }
+
+                var groupsParam = new URLSearchParams(rawConsent).get("groups");
+
+                if (!groupsParam) {
+                    return null;
+                }
+
+                return groupsParam.split(",").reduce(function(consent, pair) {
+                    var parts = pair.split(":");
+                    consent[parts[0]] = parts[1] === "1";
+                    return consent;
+                }, {});
+            }
+
+            /**
+                * Maps OneTrust active groups (from the cookie or from a live consent
+                * change) into the dataLayer cookiePreferences shape.
+                *
+                * @param {Object<string, boolean>|null} groups
+                * @returns {Object} cookiePreferences payload for the dataLayer
+            **/
+            function buildOneTrustDataLayerPrefs(groups) {
+                if (!groups) {
+                    return {
+                        "advertising": false,
+                        "displayInterrupt": true,
+                        "experience": false
+                    };
+                }
+
+                return {
+                    "advertising": !!groups["adv01"],
+                    "displayInterrupt": false,
+                    "experience": !!groups["exp01"]
+                };
+            }
+
+            function initialSetOneTrust() {
+                window.dataLayer = [
+                    {
+                        "country": "UK",
+                        "cookiePreferences": buildOneTrustDataLayerPrefs(getOptanonConsentGroups()),
+                        "env": "prod"
+                    }
+                ]
+            }
+            initialSetOneTrust();
+
+            /**
+                * Pushes the current OneTrust consent status to the dataLayer.
+                * Reads window.OnetrustActiveGroups directly (the SDK's live state)
+                * instead of the cookie, since it is updated synchronously as soon
+                * as the user accepts/rejects/saves preferences, before the cookie
+                * write and any potential page reload triggered elsewhere.
+                * Deduplicated so the same consent state is never pushed twice,
+                * since more than one OneTrust hook can fire for a single action.
+            **/
+            var lastTrackedOneTrustGroups = null;
+
+            function trackOneTrustConsentChange() {
+                var currentGroups = window.OnetrustActiveGroups || "";
+
+                if (currentGroups === lastTrackedOneTrustGroups) {
+                    return;
+                }
+
+                lastTrackedOneTrustGroups = currentGroups;
+
+                var activeGroups = currentGroups.split(",").reduce(function(consent, code) {
+                    if (code) {
+                        consent[code] = true;
+                    }
+                    return consent;
+                }, {});
+
+                window.dataLayer.push({
+                    "country": "UK",
+                    "cookiePreferences": buildOneTrustDataLayerPrefs(activeGroups),
+                    "env": "prod"
+                });
+            }
+
+                        document.addEventListener("OneTrustGroupsUpdated", trackOneTrustConsentChange);
+
+                        document.addEventListener("DOMContentLoaded", function wrapOneTrustOptanonWrapper() {
+                setTimeout(function() {
+                    var previousOptanonWrapper = window.OptanonWrapper;
+                    var isFirstOptanonWrapperCall = true;
+
+                    window.OptanonWrapper = function() {
+                        if (typeof previousOptanonWrapper === "function") {
+                            previousOptanonWrapper.apply(this, arguments);
+                        }
+
+                                                if (isFirstOptanonWrapperCall) {
+                            isFirstOptanonWrapperCall = false;
+                            return;
+                        }
+
+                        trackOneTrustConsentChange();
+                    };
+                }, 0);
+            });
+        </script>
+        <script type='text/javascript' nonce="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a">            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;var n=d.querySelector('[nonce]');n&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-52D9CG56');
+        </script>
+                
+                
+                        <meta property="og:title" content="Software Development Engineer II" />
+        
+                    <meta property="og:type" content="website" />
+        
+                    <meta property="og:url" content="https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Engineer-II/161687" />
+        
+                    <meta property="og:description" content="As
+the Senior Data Platform Engineer in the Cyber Data Intelligence Platform team,
+you will play a key role in building and maintaining a robust data platform
+that enables users to develop advanced..." />
+        
+                    <meta property="og:site_name" content="Tesco Careers" />
+        
+                    <meta property="og:image" content="https://careers.tesco.com/portal/21/images/logo--hiring-organization-job.webp" />
+            
+    <meta name="Description" content="As
+the Senior Data Platform Engineer in the Cyber Data Intelligence Platform team,
+you will play a key role in building and maintaining a robust data platform
+that..." />
+
+            <title>
+        Software Development Engineer II - Bengaluru, Karnataka, India, India - 161687 - Tesco Careers
+    </title>
+
+        <link href="/ASSET/portal/jquery/UI/1.13.2/jquery-ui.min.css?version=10.87.107-stable" rel="stylesheet"></link><link href="/portalpacks/web/assets/session-popup._xa4D8v5.css" rel="stylesheet"></link><link href="/portalpacks/web/assets/index.CoB8YEta.css" rel="stylesheet"></link><link rel="stylesheet" href="/portalpacks/web/assets/body.C9CX2Y2H.css"><link rel="stylesheet" href="/portalpacks/web/assets/index.CoB8YEta.css"><link rel="stylesheet" href="/portalpacks/web/assets/vendor-fortawesome-fontawesome-svg-core.DuaSt5cF.css"><link href="/ASSET/portal/widget/jobsharemethod/styles.css?version=10.87.107-stable" rel="stylesheet"></link><link id="dynamic-styles-marker">
+<link rel="stylesheet" type="text/css" media="all" href="/portal/21/css/library__theme.css?v=1791376696" />
+
+
+<style type="text/css">    /* ==========================================================================
+    LIBRARY THEME (Version: 24.1)
+    --------------------------------------------------------------------------
+    * ELEMENTS
+        : Actions
+        : Fields
+        : Thumbnails
+            : FileField
+        : Buttons
+            : Iconographics
+            : Registration/application
+                : Customizables
+        : Icons
+            : Forms
+            : Footer
+            : Header
+            : Pagination
+            : Alert
+
+    * COMPONENTS
+        : Dynamic menu
+
+    * MODULES
+        : Banner
+
+    * PAGETYPES
+        : Blocking login
+    ========================================================================== */
+
+    /* ELEMENTS: Actions
+    -------------------------------------------------------------------------- */
+    .addDatasetRow,
+    .action--add {
+        --action__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--add.svg);
+    }
+
+    .removeDatasetRow,
+    .removeFile,
+    [id*="dropboxRemove_"],
+    .fileInputCancelButton,
+    .action--remove {
+        --action__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--remove.svg);
+    }
+
+    .action--delete {
+        --action__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--remove.svg);
+    }
+
+    .action--edit {
+        --action__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--edit.svg);
+    }
+
+    /* to de deleted after we migrate to typographic icons (this is here and not in core.css due to a FF bug) */
+    .action:before,
+    .addDatasetRow:before,
+    .removeDatasetRow:before,
+    .removeFile:before,
+    [id*="dropboxRemove_"]:before,
+    .fileInputCancelButton:before {
+        mask-image: var(--action__icon--background--image);
+        -webkit-mask-image: var(--action__icon--background--image);
+    }
+
+    /* ELEMENTS: Fields
+    -------------------------------------------------------------------------- */
+
+    :root {
+        --fields--icon--caret--down: url(https://careers.tesco.com/portal/21/images/icon--caret--down.svg);
+        --fields--icon--caret--down--disabled: url(https://careers.tesco.com/portal/21/images/icon--caret--down--disabled.svg);
+        --fields--icon--caret--up: url(https://careers.tesco.com/portal/21/images/icon--caret--up.svg);
+        --fields--icon--clear: url(https://careers.tesco.com/portal/21/images/icon--clear.svg);
+        --fields--icon--arrow--down: url(https://careers.tesco.com/portal/21/images/icon--arrow--down.webp);
+        --fields--icon--arrow--up: url(https://careers.tesco.com/portal/21/images/icon--arrow--up.webp);
+    }
+
+    /* ELEMENTS: Thumbnails: FileField
+    -------------------------------------------------------------------------- */
+
+    .FileField {
+        --thumbnail--background--image: url(https://careers.tesco.com/portal/21/images/icon--user.svg);
+    }
+
+    /* ELEMENTS: Buttons: Iconographics
+    -------------------------------------------------------------------------- */
+
+    .ui-button.ui-dialog-titlebar-close {
+        --button__icon--background--image: url(https://careers.tesco.com/portal/21/images/close.svg);
+    }
+
+    :root{
+        --link__icon--arrow-back: url(https://careers.tesco.com/portal/21/images/arrow--back--go-back.webp);
+    }
+
+    .table{
+        --action__icon--remove--background--image: url(https://careers.tesco.com/portal/21/images/icon--remove.svg);
+
+        --action__icon--edit--background--image: url(https://careers.tesco.com/portal/21/images/icon--edit.svg);
+    }
+
+    /* ELEMENTS: Buttons: Registration/application: Customizables
+    -------------------------------------------------------------------------- */
+
+    .methodButton--later {
+        --buttons__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--later.svg);
+    }
+
+    .methodButton--file {
+        --buttons__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--add.svg);
+    }
+
+    .methodButton--paste {
+        --buttons__icon--background--image: url(https://careers.tesco.com/portal/21/images/icon--paste.svg);
+    }
+
+    /* to de deleted after we migrate to typographic icons (this is here and not in core.css due to a FF bug) */
+    .methodButton--later:before,
+    .methodButton--file:before,
+    .methodButton--paste:before {
+        mask-image: var(--buttons__icon--background--image);
+        -webkit-mask-image: var(--buttons__icon--background--image);
+    }
+
+    /* ELEMENTS: Icons: Forms
+    -------------------------------------------------------------------------- */
+
+    .body--search-jobs .section--search-jobs .search.search--visible .form .Section .form--field--keywords input {
+        --keyword--field--background--image: url(https://careers.tesco.com/portal/21/images/icon--magnifier-glass.webp);
+    }
+
+    /* ELEMENTS: Icons: Footer
+    -------------------------------------------------------------------------- */
+
+    :root{
+
+        --footer--links--arrow--down: url(https://careers.tesco.com/portal/21/images/arrows-down-roudend.webp);
+        --footer--links--arrow--up: url(https://careers.tesco.com/portal/21/images/arrows-up-roudend.webp);
+        --footer--links-arrow--right: url(https://careers.tesco.com/portal/21/images/arrow-right.webp);
+    }
+
+    /* ELEMENTS: Icons: Header
+    -------------------------------------------------------------------------- */
+
+    :root{
+        --header--home--icon: url(https://careers.tesco.com/portal/21/images/home--icon.webp);
+        --header--buddy--icon: url(https://careers.tesco.com/portal/21/images/buddy--icon.webp);
+        --header--profile--icon: url(https://careers.tesco.com/portal/21/images/profile--icon.webp);
+    }
+
+    /* ELEMENTS: Icons: Pagination
+    -------------------------------------------------------------------------- */
+
+    :root{
+        --pagination--arrow--left--icon: url(https://careers.tesco.com/portal/21/images/pagination--arrow--left.webp);
+        --pagination--arrow--left--hover--icon: url(https://careers.tesco.com/portal/21/images/pagination--arrow--left--hover.webp);
+        --pagination--arrow--right--icon: url(https://careers.tesco.com/portal/21/images/pagination--arrow--right.webp);
+        --pagination--arrow--right--hover--icon: url(https://careers.tesco.com/portal/21/images/pagination--arrow--right--hover.webp);
+    }
+
+    /* ELEMENTS: Icons: Alert
+    -------------------------------------------------------------------------- */
+
+    :root{
+        --alert--info--icon: url(https://careers.tesco.com/portal/21/images/icon--alert--info.svg);
+    }
+
+    /* COMPONENTS: Dynamic menu
+    -------------------------------------------------------------------------- */
+
+    @media all and (max-width:1024px) {
+        :root {
+            --header--height: 5.5rem;
+        }
+    }
+
+    @media all and (min-width:1024px) {
+        .body--menu--threshold .menu--visible .menu__panel {
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            align-items: flex-start;
+            border-top: solid .1rem var(--dividers--border--color);
+            padding-top: var(--header--padding--top);
+            margin-top: var(--header--padding--top);
+        }
+
+        .body--menu--threshold .menu__list {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .body--menu--threshold .header__content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .body--menu--threshold .header__menu {
+            width: 100%;
+        }
+
+        .body--menu--threshold .menu--visible .menu__list {
+            flex-grow: 1;
+        }
+    }
+
+    /* MODULES: Banner
+    -------------------------------------------------------------------------- */
+
+    :root {
+        --banner--background--image: url(https://careers.tesco.com/portal/21/images/banner--main--desktop.svg);
+    }
+
+    /* Media query to target only tablet */
+    @media all and (min-width:751px) and (max-width:1024px) {
+        :root {
+            --banner--background--image: url(https://careers.tesco.com/portal/21/images/banner--main--tablet.svg);
+        }
+    }
+
+    /* Media query to target only mobile */
+    @media all and (max-width:750px) {
+        :root {
+            --banner--background--image: url(https://careers.tesco.com/portal/21/images/banner--main--mobile.svg);
+        }
+    }
+</style><link id="corecss" rel="stylesheet" type="text/css" media="all" href="https://templates-static-assets.avacdn.net/cssLibrary/24.1/core.min.css" />
+
+<link rel="stylesheet" type="text/css" media="all" href="/portal/21/css/specifics.css?v=1791376696" />
+        <script src="/ASSET/portal/jquery/jquerycore/3.7.1/jquery.min.js?version=10.87.107-stable"></script><script src="/ASSET/portal/jquery/UI/1.13.2/jquery-ui.min.js?version=10.87.107-stable"></script><script src="/ASSET/portal/pjquery/pjQueryDeclaration.js?version=10.87.107-stable"></script><script src="/portalpacks/web/js/head/head.BpZTdvRC.iife.js"></script><script src="/portalpacks/web/js/body.CQAHioNw.js" type="module"></script>
+
+        <link href="/portal/21/favicon.ico" rel="shortcut icon" id="favico" type="image/vnd.microsoft.icon"></link>
+
+            
+    <link rel="canonical" href="https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Engineer-II/161687" />
+    <script type="module">
+    EventManager.getInstance().addEventHandler(EventManager.EVENT_LOAD_NAME, function () {
+
+
+
+    }, EventManager.PRIORITY_HIGH);
+</script></head>
+
+    <body class="
+        body
+
+                    body--header-fixed-on-scroll
+        
+                            
+                            
+        body--footer-sticky
+
+        
+        body--unknown body--unknown
+
+            body--job-detail
+    ">
+
+        <noscript>
+            <iframe src='https://www.googletagmanager.com/ns.html?id=GTM-52D9CG56' height="0" width="0" style="display:none;visibility:hidden" ></iframe>
+        </noscript>
+
+        <div class="body__content">
+                            <header class="header">
+                    <a class="visibility--hidden--visually skip-content focusable tpt_localAnchor" href="#main" tabindex="0">
+                        Skip to content                    </a>
+
+                    <div class="header__wrapper">
+                        <div class="header__content">
+                                                            
+
+
+    
+
+    <div class="header__menu">
+        <nav class="menu menu--idle" aria-label="Main menu">
+                                            
+                <div class="home--link--mobile visibility--mobile-and-tablet">
+                    <a class="menu__link" href="https://www.tesco.com/careers" aria-label="Home">
+                        <span class="menu__text">
+                            Home
+                        </span>
+                    </a>
+                </div>
+            
+            <a class="toggle toggle--menu" aria-controls="menu__panel" aria-expanded="false" aria-haspopup="true" aria-label="Main menu toggle" href="#" role="button" tabindex="0">
+                <div class="toggle__icon" aria-hidden="true"></div>
+            </a>
+
+            <div class="menu__panel" id="menu__panel">
+                                
+                                    <div class="menu__panel--left">
+                        <ul class="menu__list menu__list--separator-left">
+                                                                                                                    
+    <li class="menu__item home__button">
+        <a class="menu__link" href="https://www.tesco.com/careers" tabindex="0">
+            
+            <span class="menu__text ">
+                Home
+            </span>
+        </a>
+            </li>
+    
+
+                                                                                                
+                                                                                </ul>
+                    </div>
+                
+                                    <div class="menu__panel--right">
+                                                    <ul class="menu__list menu__list--separator-right menu__list--separator-left">
+                                                                                                                                                    
+    <li class="menu__item search__button">
+        <a class="menu__link" href="https://careers.tesco.com/en_GB/careers/SearchJobs" tabindex="0">
+                            <i class="fv fv-search"></i>
+            
+            <span class="menu__text ">
+                Search jobs
+            </span>
+        </a>
+            </li>
+    
+
+                                                                                                                                        </ul>
+                        
+                                                    <ul class="menu__list languagesList menu__list--separator-right">
+                                <li class="menu__item menu__item--languages">
+                                    <a class="menu__link" href="#" aria-expanded="false" aria-haspopup="true" tabindex="0">
+                                        
+                                        <span class="menu__text">
+                                            EN
+                                        </span>
+                                    </a>
+
+                                    <div class="submenu__list submenu__list--overflows-not ">
+                                        <ul class="portalLanguages" role="menu" id="portalLanguagesMenu"><li class="portalLanguages__item portalLanguages__item--cs_CZ" role="none"><a class="portalLanguages__link" role="menuitem" lang="cs" aria-current="false" href="https://careers.tesco.com/cs_CZ/careers/JobDetail/Software-Development-Engineer-II/161687">CZ (Czech Republic)</a></li><li class="portalLanguages__item portalLanguages__item--en_GB portalLanguages__item--selected" role="none"><a class="portalLanguages__link" role="menuitem" lang="en" aria-current="page" href="https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Engineer-II/161687">English</a></li><li class="portalLanguages__item portalLanguages__item--hu_HU" role="none"><a class="portalLanguages__link" role="menuitem" lang="hu" aria-current="false" href="https://careers.tesco.com/hu_HU/careers/JobDetail/Software-Development-Engineer-II/161687">HU (Hungary)</a></li><li class="portalLanguages__item portalLanguages__item--sk_SK" role="none"><a class="portalLanguages__link" role="menuitem" lang="sk" aria-current="false" href="https://careers.tesco.com/sk_SK/careers/JobDetail/Software-Development-Engineer-II/161687">SK (Slovakia)</a></li></ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        
+                                                                            <ul class="menu__list menu__list--separator-left">
+                                                                                                                                
+    <li class="menu__item profile__button">
+        <a class="menu__link" href="https://careers.tesco.com/en_GB/careers/Login" tabindex="0" data-map="user-signin-link">
+            
+            <span class="menu__text ">
+                My profile
+            </span>
+        </a>
+            </li>
+    
+
+                                                                                                                                        </ul>
+                        
+                    </div>
+                            </div>
+        </nav>
+    </div>
+                                                    </div>
+                    </div>
+
+                    <div class="extra--header">
+                        <div class="extra--header__wrapper">
+                            <div class="extra--header__content">
+                                    
+<div class="header__logo">
+            <a class="logo logo--header" href="https://careers.tesco.com/en_GB/careers/SearchJobs" tabindex="0">
+            <img src="https://careers.tesco.com/portal/21/images/logo--default.webp" alt="Home" loading="lazy">
+
+            <h2 class="visibility--hidden--visually">
+                Tesco Careers
+            </h2>
+        </a>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            
+                            <div class="banner banner--main">
+                    <div class="banner__wrapper">
+                                                
+                                                    <div class="banner__text">
+                                    <h1 class="banner__text__title title title--banner">
+        Software Development Engineer II
+    </h1>
+
+                                                                                            </div>
+                                            </div>
+                </div>
+            
+            <main class="main" id="main">
+                
+                <div class="main__wrapper">
+                    <div class="main__content clearfix">
+                                
+        
+                
+            
+        
+        
+
+        
+    
+    
+    
+
+    <div class="main-panel main-panel--w--narrow" id="main-panel">
+        <div class="grid grid--2--sidebar grid--2--sidebar--aside-right">
+            <div class="grid__item grid__item--main">
+                                    
+                    <ul class="list list--links list--links--bottom">
+                        <li class="list__item">
+                            <a class="link" href="https://careers.tesco.com/en_GB/careers/SearchJobs">
+                                Back to job search results                            </a>
+                        </li>
+                    </ul>
+                
+                                
+
+<section class="section js_views">
+    
+            
+        
+    <div class="section__content">
+                
+                        
+                        
+                        
+            
+            
+                                                                        
+                                                            
+                                                                            
+                                                                                                        
+                                                                            
+                                                                                                        
+                                                                            
+                                                                                                        
+                                                                            
+                                                                                                        
+                                                                            
+                                                                                                        
+                                                                            
+                                                                                                        
+                                                                            
+                                                            
+                                    
+                    <article class="article article--details article--details--inline tf_inlineContent">
+                        <div class="article__content__view">
+                                                                                                                            <span class="list-item-Portalbrand">Tesco India</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-JobLocation">Bengaluru, Karnataka, India</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-WorkApproach">Hybrid</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-Positiontype">Full-Time</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-Contracttype">Permanent</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-Workinghours">Working hours 45</span> <span class="separator" aria-hidden="true">&nbsp;&#8226;&nbsp;</span> <span class="list-item-Applyby">Apply by 30-Nov-2026</span>
+
+                        </div>
+                    </article>
+                
+                    
+                        
+                        
+                        
+            
+            
+                                                            <article class="article article--details " >
+                                                
+                        <div class="article__content">
+                            <div class="article__content__view">
+                                                                                                            <div class="article__content__view__field ">
+                                                                                            <div class="article__content__view__field__label">
+                                                    About the role
+                                                </div>
+                                            
+                                            <div class="article__content__view__field__value">
+                                                                                                    <div><span style="line-height: 107%;"><font face="georgia" style="" size="2">As the Senior Data Platform Engineer in the Cyber Data Intelligence Platform team, you will play a key role in building and maintaining a robust data platform that enables users to develop advanced analytics, machine learning, and GenAI solutions to strengthen our security defences. You will collaborate closely with cross functional data teams to ensure the platform is scalable, secure, and aligned with cybersecurity goals. Also, you will contribute to the data platform architecture and mentor junior team members to deliver high-quality data services.</font></span></div>
+                                                                                            </div>
+                                        </div>
+                                                                                                                                                <div class="article__content__view__field ">
+                                                                                            <div class="article__content__view__field__label">
+                                                    What is in it for you
+                                                </div>
+                                            
+                                            <div class="article__content__view__field__value">
+                                                                                                    <div> <div></div><div style="display: inline;"><font face="georgia" size="2">   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="ProgId" content="Word.Document"> <meta name="Generator" content="Microsoft Word 15"> <meta name="Originator" content="Microsoft Word 15">     <style>  </style>       </font><p style="margin-top: 3pt;"><span style=""><font face="georgia" style="" size="2">At Tesco, we are committed to providing the best for you.</font></span></p>  <p style="margin-top: 3pt;"><span style=""><font face="georgia" size="2">As a result, our colleagues enjoy a unique, differentiated, market- competitive reward package, based on the current industry practices, for all the work they put into serving our customers, communities and planet a little better every day.</font></span></p>  <p style="margin-top: 3pt;"><span style=""><font face="georgia" size="2">Our Tesco Rewards framework consists of pillars - Fixed Pay, Incentives, and Benefits. </font></span></p>  <p style="margin-top: 3pt;"><span style=""><font face="georgia" size="2">Total Rewards offered at Tesco is determined by four principles -simple, fair, competitive, and sustainable.</font></span></p>  <ul><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Salary -</span></strong><span style="line-height: 90%;"> Your fixed pay is the guaranteed pay as per your contract of employment.</span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Leave &amp; Time-off -</span></strong><span style="line-height: 90%;"> Colleagues are entitled to 30 days of leave (18 days of Earned Leave, 12 days of Casual/Sick Leave) and 10 national and festival holidays, as per the company’s policy.</span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Making Retirement Tension-FreeSalary -</span></strong><span style="line-height: 90%;"> In addition to Statutory retirement beneets, Tesco enables colleagues to participate in voluntary programmes like NPS and VPF.</span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Health is Wealth -</span></strong><span style="line-height: 90%;"> Tesco promotes programmes that support a culture of health and wellness including insurance for colleagues and their family. Our medical insurance provides coverage for dependents including parents or in-laws.</span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Mental Wellbeing -</span></strong><span style="line-height: 90%;"> We offer mental health support through self-help tools, community groups, ally networks, face-to-face counselling, and more for both colleagues and dependents. </span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Financial Wellbeing -</span></strong><span style="line-height: 90%;"> Through our financial literacy partner, we offer one-to-one financial coaching at discounted rates, as well as salary advances on earned wages upon request. </span></font></li><li><font face="georgia" size="2"><span style="line-height: 90%;"><span>·<span style="line-height: normal; font-weight: normal; font-stretch: normal; font-style: normal; font-variant: normal;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><strong><span style="line-height: 90%;">Save As You Earn (SAYE) -</span></strong><span style="line-height: 90%;"> Our SAYE programme allows colleagues to transition from being employees to Tesco shareholders through a structured 3-year savings plan. </span></font></li><li><span style="line-height: 90%;"><font face="georgia" style="" size="2"> Our green campus promotes physical wellbeing with facilities that include a cricket pitch, football field, badminton and volleyball courts, along with indoor games, encouraging a healthier lifestyle.</font><span style="font-size: 10pt;"></span></span></li></ul>                    </div><div></div> </div>
+                                                                                            </div>
+                                        </div>
+                                                                                                                                                <div class="article__content__view__field ">
+                                                                                            <div class="article__content__view__field__label">
+                                                    You will be responsible for
+                                                </div>
+                                            
+                                            <div class="article__content__view__field__value">
+                                                                                                    <div><div style="display: inline;"><font face="georgia" size="2">   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="ProgId" content="Word.Document"> <meta name="Generator" content="Microsoft Word 15"> <meta name="Originator" content="Microsoft Word 15">     <style>  </style>       <table class="TableGrid" border="0" cellspacing="0" cellpadding="0" width="718" style="width: 538.25pt; border-collapse: collapse; margin-left: -43.35pt;">  <tbody><tr style="height: 226.35pt;">   <td width="718" valign="top" style="padding: 0.5pt 5.75pt 0cm 1.85pt; width: 538.25pt; height: 226.35pt;">   <p style="line-height: normal; margin-left: 2.7pt;"><span style="font-weight: normal;">Following our Business Code of Conduct and always acting with integrity   and due diligence and have these specific risk responsibilities:</span></p>   <p style="line-height: normal; margin-left: 0cm;">Data Architecture<span style="font-weight: normal;">: </span><span style="font-weight: normal;">Design,   build and management of realtime, near realtime and batch data architectures   that support threat detection, incident response and reporting through advanced   analytics, machine learning and GenAI capabilities</span><span style="font-weight: normal;">.</span></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;">Data Integration and Transformation<span style="font-weight: normal;">: Implement   and manage the automated frameworks for integrating data from various security   sources into the security data lake. Also, the data transformation frameworks   to move data between the raw, trusted, and curated data layers.</span></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;"><span style="font-weight: normal;"></span></p>   <p style="line-height: normal; margin-left: 0cm;">Coding<span style="font-weight: normal;">: Contribute to raising the quality bar of the team's codebase by   producing high-quality code, conducting thorough peer reviews, and   proactively providing constructive feedback to other team members on their   code</span></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;"></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;">Automation and DevOps<span style="font-weight: normal;">: Implement   various automations and DevOps practices to streamline the deployment,   configuration, and management of data platform components. </span></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;"><span style="font-weight: normal;"></span></p>   <p style="line-height: normal; text-align: justify; margin-left: 0cm;">Collaboration and Communication<span style="font-weight: normal;">: Collaborate with teams from various departments, effectively   communicating technical concepts and solutions to individuals with different   levels of technical expertise.</span><span style="font-weight: normal;"></span></p>   <p style="line-height: normal; margin-left: 0cm;"><span style="font-weight: normal;"></span></p>   <p style="line-height: normal; margin-left: 2.7pt;"><span style="font-weight: normal;">In addition   to the above core accountabilities, I am also responsible for contributing to   and supporting the ongoing recruitment and talent development process for   cyber data team at Tesco</span></p>   <p style="line-height: normal; margin-left: 2.7pt;"><span style="font-weight: normal;"></span></p>   </td>  </tr> </tbody></table>      </font></div><br></div>
+                                                                                            </div>
+                                        </div>
+                                                                                                                                                <div class="article__content__view__field ">
+                                                                                            <div class="article__content__view__field__label">
+                                                    You will need
+                                                </div>
+                                            
+                                            <div class="article__content__view__field__value">
+                                                                                                    <div><div style="display: inline;"><font size="2">&nbsp;</font><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Solid programming experience with programming languages like Python, PySpark along with proficiency in SQL</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Experience building data platforms on cloud services like Databricks on Azure or GCP BigQuery</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Good understanding of big data technologies like Spark, Kafka, Flink etc.,</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Solid grasp of Kubernetes, CI/CD and Terraform and reusable modules</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Working knowledge of ETL and ELT frameworks and orchestration tools like Airflow and dbt</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Ability to provide clear input, guide, empower junior members of the team to achieve desired outcomes</font></span></p><p style="margin: 0cm 0cm 8pt;"><span style="line-height: 107%; font-weight: normal;"><font size="2">Familiarity with machine learning and AI tools is desirable</font></span></p><span style="line-height: 107%;"><font size="2">Knowledge of cybersecurity principles and practices</font></span></div><br></div>
+                                                                                            </div>
+                                        </div>
+                                                                                                                                                <div class="article__content__view__field ">
+                                                                                            <div class="article__content__view__field__label">
+                                                    About us
+                                                </div>
+                                            
+                                            <div class="article__content__view__field__value">
+                                                                                                    <div></div><div style="display: inline;"><font size="2" face="georgia">   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="ProgId" content="Word.Document"> <meta name="Generator" content="Microsoft Word 15"> <meta name="Originator" content="Microsoft Word 15">     <style>  </style>       </font><p><span style=""><font size="2" face="georgia">Tesco in Bengaluru is a multi-disciplinary team serving our customers, communities, and planet a little better every day across markets. Our goal is to create a sustainable competitive advantage for Tesco by standardising processes, delivering cost savings, enabling agility through technological solutions, and empowering our colleagues to do even more for our customers. With cross-functional expertise, a wide network of teams, and strong governance, we reduce complexity, thereby offering high-quality services for our customers.</font></span></p>  <p><span style=""><font size="2" face="georgia">Tesco in Bengaluru, established in 2004 to enable standardisation and build centralised capabilities and competencies, makes the experience better for our millions of customers worldwide and simpler for over 3,30,000 colleagues</font></span></p>  <p><strong><span style=""><font size="2" face="georgia">Tesco Technology</font></span></strong></p>  <p><span style=""><font size="2" face="georgia">Today, our Technology team consists of over 5,000 experts spread across the UK, Poland, Hungary, the Czech Republic, and India. In India, our Technology division includes teams dedicated to Engineering, Product, Programme, Service Desk and Operations, Systems Engineering, Security &amp; Capability, Data Science, and other roles.</font></span></p>  <p><span style=""><font size="2" face="georgia">At Tesco, our retail platform comprises a wide array of capabilities, value propositions, and products, essential for crafting exceptional retail experiences for our customers and colleagues across all channels and markets. This platform encompasses all aspects of our operations – from identifying and authenticating customers, managing products, pricing, promoting, enabling customers to discover products, facilitating payment, and ensuring delivery. By developing a comprehensive Retail Platform, we ensure that as customer touchpoints and devices evolve, we can consistently deliver seamless experiences. This adaptability allows us to respond flexibly without the need to overhaul our technology, thanks to the creation of capabilities we have built.</font></span></p>  <p><font size="2" face="georgia">At Tesco, inclusion is at the heart of everything we do. We believe in treating everyone fairly and with respect, valuing individuality to create a true sense of belonging. It’s deeply embedded in our values — we treat people how they want to be treated. Our goal is to ensure all colleagues feel they can be themselves at work and are supported to thrive. Across the Tesco group, we are building an inclusive workplace that celebrates the diverse cultures, personalities, and preferences of our colleagues — who, in turn, reflect the communities we serve and drive our success.</font></p>  <p><font size="2" face="georgia">At Tesco India, we are proud to be a Disability Confident Committed Employer, reflecting our dedication to creating a supportive and inclusive environment for individuals with disabilities. We offer equal opportunities to all candidates and encourage applicants with disabilities to apply. Our fully accessible recruitment process includes reasonable adjustments during interviews - just let us know what you need. We are here to ensure everyone has the chance to succeed.</font></p>  <p><font size="2" face="georgia">We believe in creating a work environment where you can thrive both professionally and personally. Our hybrid model offers flexibility - spend 60% of your week collaborating in person at our offices or local sites, and the rest working remotely. We understand that everyone’s journey is different, whether you are starting your career, exploring passions, or navigating life changes. Flexibility is core to our culture, and we’re here to support you. Feel free to talk to us during your application process about any support or adjustments you may need.</font><span style="font-size: 10pt;"></span></p>      </div><div></div>
+                                                                                            </div>
+                                        </div>
+                                                                                                </div>
+                        </div>
+                    </article>
+                                        </div>
+</section>
+
+                                <article class="article article--actions visibility--only-desktop">
+                                            <div class="article__content">
+                            <div class="button-bar">
+                                <div class="button-bar__wrap">
+                                                                                                                
+                                    <a class="button button--primary" href="https://careers.tesco.com/en_GB/careers/ApplicationMethods?jobId=161687" tabindex="0">
+                                        Apply
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                                    </article>
+            </div>
+
+            <div class="grid__item grid__item--aside-right">
+                <aside class="aside" role="presentation">
+                    <article class="article article--actions">
+                        <div class="article__content apply__content visibility--mobile-and-tablet">
+                                                            <div class="button-bar">
+                                    <div class="button-bar__wrap">
+                                                                                                                            
+                                        <a class="button button--primary" href="https://careers.tesco.com/en_GB/careers/ApplicationMethods?jobId=161687" tabindex="0">
+                                            Apply
+                                        </a>
+                                    </div>
+                                </div>
+                                                    </div>
+
+                                                                            <div class="social--share visibility--only-desktop">
+                                
+            <div class="popup popup--share popup--top popup--overflows--left popup--on-click">
+            <a class="button button--share" aria-haspopup="true" aria-label="Share Senior Data Platform Engineer - Cyber Data Intelligence Platform in social media" role="button" tabindex="0">
+                <img class="social--share--icon" src="https://careers.tesco.com/portal/21/images/icon--button-share.webp" alt="Share icon" loading="lazy"/>
+                Share            </a>
+            <div class="popup__content">
+                <div class="popup__content__box">
+                    <ul class="list list--share">
+                                                    <li class="list__item">
+                                <a id="shareButton--email-161810" class="shareButton shareButton--email tpt_socialShareIcon tpt_socialSharePopupTrigger" aria-label="Share Senior Data Platform Engineer - Cyber Data Intelligence Platform with a friend via e-mail" role="link" tabindex="0" data-jobname="Senior Data Platform Engineer - Cyber Data Intelligence Platform" href="mailto:?subject=Senior%20Data%20Platform%20Engineer%20-%20Cyber%20Data%20Intelligence%20Platform%20-%20Tesco%20Careers&amp;body=https%3A%2F%2Fcareers.tesco.com%2Fen_GB%2Fcareers%2FJobDetail%2FSoftware-Development-Engineer-II%2F161687">Email</a>
+                            </li>
+                                                    <li class="list__item">
+                                <a id="shareButton--whatsapp-161810" class="shareButton shareButton--whatsapp tpt_socialShareIcon tpt_socialSharePopupTrigger" aria-label="Share Senior Data Platform Engineer - Cyber Data Intelligence Platform  on WhatsApp" role="link" tabindex="0" target="_blank" href="https://wa.me?text=https%3A%2F%2Fcareers.tesco.com%2Fen_GB%2Fcareers%2FJobDetail%2FSoftware-Development-Engineer-II%2F161687">WhatsApp</a>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+        </div>
+                                </div>
+
+                            <div class="social--share visibility--mobile-and-tablet">
+                                
+            <article class="article">
+            <div class="article__header">
+                <div class="article__header__text">
+                    <h3 class="article__header__text__title title title--00">
+                        Share this job                    </h3>
+                </div>
+            </div>
+
+            <div class="article__content">
+                <ul class="list list--share">
+                                            <li class="list__item">
+                            <a id="shareButton--email-162674" class="shareButton shareButton--email tpt_socialShareIcon tpt_socialSharePopupTrigger" aria-label="Share Senior Data Platform Engineer - Cyber Data Intelligence Platform with a friend via e-mail" role="link" tabindex="0" data-jobname="Senior Data Platform Engineer - Cyber Data Intelligence Platform" href="mailto:?subject=Senior%20Data%20Platform%20Engineer%20-%20Cyber%20Data%20Intelligence%20Platform%20-%20Tesco%20Careers&amp;body=https%3A%2F%2Fcareers.tesco.com%2Fen_GB%2Fcareers%2FJobDetail%2FSoftware-Development-Engineer-II%2F161687">Email</a>
+                        </li>
+                                            <li class="list__item">
+                            <a id="shareButton--whatsapp-162674" class="shareButton shareButton--whatsapp tpt_socialShareIcon tpt_socialSharePopupTrigger" aria-label="Share Senior Data Platform Engineer - Cyber Data Intelligence Platform  on WhatsApp" role="link" tabindex="0" target="_blank" href="https://wa.me?text=https%3A%2F%2Fcareers.tesco.com%2Fen_GB%2Fcareers%2FJobDetail%2FSoftware-Development-Engineer-II%2F161687">WhatsApp</a>
+                        </li>
+                                    </ul>
+            </div>
+        </article>
+                                </div>
+                        
+                                                                                                        
+                                                            <a class="button button--saveJob" href="https://careers.tesco.com/en_GB/careers/Login?saveJobId=161687" aria-label="Save job" tabindex="0">
+                                    <img class="save-job--icon" src="https://careers.tesco.com/portal/21/images/icon--save-job.webp" alt="Save Job" loading="lazy"/>
+
+                                    Save                                </a>
+                                                                        </article>
+
+                                                                <article class="article article--map">
+                            <div class="article__content">
+                                <div class="embed-container embed-container--map">
+                                                                        <iframe src='https://www.google.com/maps/embed/v1/place?key=AIzaSyCwOZPXSctIepc5EpS4F4xlG18c84yIyDg&q=12.974133,77.728628&zoom=17' height="0" width="0" frameborder="0" style="border:0" allowfullscreen="1" ></iframe>
+                                </div>
+                            </div>
+                        </article>
+                    
+                                            <article class="article article--view-more--aside" id="relatedJobs">
+        
+                                                        
+        
+                
+    </article>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "JobPosting",
+
+                
+                "datePosted": "2026-07-24T00:00:00+00:00",
+                "description": "\u003Cdiv\u003E\u003Cspan style=\"line-height: 107%;\"\u003E\u003Cfont face=\"georgia\" style=\"\" size=\"2\"\u003EAs the Senior Data Platform Engineer in the Cyber Data Intelligence Platform team, you will play a key role in building and maintaining a robust data platform that enables users to develop advanced analytics, machine learning, and GenAI solutions to strengthen our security defences. You will collaborate closely with cross functional data teams to ensure the platform is scalable, secure, and aligned with cybersecurity goals. Also, you will contribute to the data platform architecture and mentor junior team members to deliver high-quality data services.\u003C\/font\u003E\u003C\/span\u003E\u003C\/div\u003E \u003Cdiv\u003E\u003Cdiv style=\"display: inline;\"\u003E\u003Cfont face=\"georgia\" size=\"2\"\u003E   \u003Cmeta http-equiv=\"Content-Type\" content=\"text\/html; charset=utf-8\"\u003E \u003Cmeta name=\"ProgId\" content=\"Word.Document\"\u003E \u003Cmeta name=\"Generator\" content=\"Microsoft Word 15\"\u003E \u003Cmeta name=\"Originator\" content=\"Microsoft Word 15\"\u003E     \u003Cstyle\u003E  \u003C\/style\u003E       \u003Ctable class=\"TableGrid\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"718\" style=\"width: 538.25pt; border-collapse: collapse; margin-left: -43.35pt;\"\u003E  \u003Ctbody\u003E\u003Ctr style=\"height: 226.35pt;\"\u003E   \u003Ctd width=\"718\" valign=\"top\" style=\"padding: 0.5pt 5.75pt 0cm 1.85pt; width: 538.25pt; height: 226.35pt;\"\u003E   \u003Cp style=\"line-height: normal; margin-left: 2.7pt;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003EFollowing our Business Code of Conduct and always acting with integrity   and due diligence and have these specific risk responsibilities:\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; margin-left: 0cm;\"\u003EData Architecture\u003Cspan style=\"font-weight: normal;\"\u003E: \u003C\/span\u003E\u003Cspan style=\"font-weight: normal;\"\u003EDesign,   build and management of realtime, near realtime and batch data architectures   that support threat detection, incident response and reporting through advanced   analytics, machine learning and GenAI capabilities\u003C\/span\u003E\u003Cspan style=\"font-weight: normal;\"\u003E.\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003EData Integration and Transformation\u003Cspan style=\"font-weight: normal;\"\u003E: Implement   and manage the automated frameworks for integrating data from various security   sources into the security data lake. Also, the data transformation frameworks   to move data between the raw, trusted, and curated data layers.\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003E\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; margin-left: 0cm;\"\u003ECoding\u003Cspan style=\"font-weight: normal;\"\u003E: Contribute to raising the quality bar of the team's codebase by   producing high-quality code, conducting thorough peer reviews, and   proactively providing constructive feedback to other team members on their   code\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003EAutomation and DevOps\u003Cspan style=\"font-weight: normal;\"\u003E: Implement   various automations and DevOps practices to streamline the deployment,   configuration, and management of data platform components. \u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003E\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; text-align: justify; margin-left: 0cm;\"\u003ECollaboration and Communication\u003Cspan style=\"font-weight: normal;\"\u003E: Collaborate with teams from various departments, effectively   communicating technical concepts and solutions to individuals with different   levels of technical expertise.\u003C\/span\u003E\u003Cspan style=\"font-weight: normal;\"\u003E\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; margin-left: 0cm;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003E\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; margin-left: 2.7pt;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003EIn addition   to the above core accountabilities, I am also responsible for contributing to   and supporting the ongoing recruitment and talent development process for   cyber data team at Tesco\u003C\/span\u003E\u003C\/p\u003E   \u003Cp style=\"line-height: normal; margin-left: 2.7pt;\"\u003E\u003Cspan style=\"font-weight: normal;\"\u003E\u003C\/span\u003E\u003C\/p\u003E   \u003C\/td\u003E  \u003C\/tr\u003E \u003C\/tbody\u003E\u003C\/table\u003E      \u003C\/font\u003E\u003C\/div\u003E\u003Cbr\u003E\u003C\/div\u003E \u003Cdiv\u003E\u003Cdiv style=\"display: inline;\"\u003E\u003Cfont size=\"2\"\u003E&nbsp;\u003C\/font\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003ESolid programming experience with programming languages like Python, PySpark along with proficiency in SQL\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003EExperience building data platforms on cloud services like Databricks on Azure or GCP BigQuery\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003EGood understanding of big data technologies like Spark, Kafka, Flink etc.,\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003ESolid grasp of Kubernetes, CI\/CD and Terraform and reusable modules\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003EWorking knowledge of ETL and ELT frameworks and orchestration tools like Airflow and dbt\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003EAbility to provide clear input, guide, empower junior members of the team to achieve desired outcomes\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cp style=\"margin: 0cm 0cm 8pt;\"\u003E\u003Cspan style=\"line-height: 107%; font-weight: normal;\"\u003E\u003Cfont size=\"2\"\u003EFamiliarity with machine learning and AI tools is desirable\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E\u003Cspan style=\"line-height: 107%;\"\u003E\u003Cfont size=\"2\"\u003EKnowledge of cybersecurity principles and practices\u003C\/font\u003E\u003C\/span\u003E\u003C\/div\u003E\u003Cbr\u003E\u003C\/div\u003E  \u003Cdiv\u003E\u003C\/div\u003E\u003Cdiv style=\"display: inline;\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003E   \u003Cmeta http-equiv=\"Content-Type\" content=\"text\/html; charset=utf-8\"\u003E \u003Cmeta name=\"ProgId\" content=\"Word.Document\"\u003E \u003Cmeta name=\"Generator\" content=\"Microsoft Word 15\"\u003E \u003Cmeta name=\"Originator\" content=\"Microsoft Word 15\"\u003E     \u003Cstyle\u003E  \u003C\/style\u003E       \u003C\/font\u003E\u003Cp\u003E\u003Cspan style=\"\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003ETesco in Bengaluru is a multi-disciplinary team serving our customers, communities, and planet a little better every day across markets. Our goal is to create a sustainable competitive advantage for Tesco by standardising processes, delivering cost savings, enabling agility through technological solutions, and empowering our colleagues to do even more for our customers. With cross-functional expertise, a wide network of teams, and strong governance, we reduce complexity, thereby offering high-quality services for our customers.\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cspan style=\"\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003ETesco in Bengaluru, established in 2004 to enable standardisation and build centralised capabilities and competencies, makes the experience better for our millions of customers worldwide and simpler for over 3,30,000 colleagues\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cstrong\u003E\u003Cspan style=\"\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003ETesco Technology\u003C\/font\u003E\u003C\/span\u003E\u003C\/strong\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cspan style=\"\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003EToday, our Technology team consists of over 5,000 experts spread across the UK, Poland, Hungary, the Czech Republic, and India. In India, our Technology division includes teams dedicated to Engineering, Product, Programme, Service Desk and Operations, Systems Engineering, Security &amp; Capability, Data Science, and other roles.\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cspan style=\"\"\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003EAt Tesco, our retail platform comprises a wide array of capabilities, value propositions, and products, essential for crafting exceptional retail experiences for our customers and colleagues across all channels and markets. This platform encompasses all aspects of our operations \u2013 from identifying and authenticating customers, managing products, pricing, promoting, enabling customers to discover products, facilitating payment, and ensuring delivery. By developing a comprehensive Retail Platform, we ensure that as customer touchpoints and devices evolve, we can consistently deliver seamless experiences. This adaptability allows us to respond flexibly without the need to overhaul our technology, thanks to the creation of capabilities we have built.\u003C\/font\u003E\u003C\/span\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003EAt Tesco, inclusion is at the heart of everything we do. We believe in treating everyone fairly and with respect, valuing individuality to create a true sense of belonging. It\u2019s deeply embedded in our values \u2014 we treat people how they want to be treated. Our goal is to ensure all colleagues feel they can be themselves at work and are supported to thrive. Across the Tesco group, we are building an inclusive workplace that celebrates the diverse cultures, personalities, and preferences of our colleagues \u2014 who, in turn, reflect the communities we serve and drive our success.\u003C\/font\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003EAt Tesco India, we are proud to be a Disability Confident Committed Employer, reflecting our dedication to creating a supportive and inclusive environment for individuals with disabilities. We offer equal opportunities to all candidates and encourage applicants with disabilities to apply. Our fully accessible recruitment process includes reasonable adjustments during interviews - just let us know what you need. We are here to ensure everyone has the chance to succeed.\u003C\/font\u003E\u003C\/p\u003E  \u003Cp\u003E\u003Cfont size=\"2\" face=\"georgia\"\u003EWe believe in creating a work environment where you can thrive both professionally and personally. Our hybrid model offers flexibility - spend 60% of your week collaborating in person at our offices or local sites, and the rest working remotely. We understand that everyone\u2019s journey is different, whether you are starting your career, exploring passions, or navigating life changes. Flexibility is core to our culture, and we\u2019re here to support you. Feel free to talk to us during your application process about any support or adjustments you may need.\u003C\/font\u003E\u003Cspan style=\"font-size: 10pt;\"\u003E\u003C\/span\u003E\u003C\/p\u003E      \u003C\/div\u003E\u003Cdiv\u003E\u003C\/div\u003E",
+
+                                    "employmentType": ["Full-Time"],
+                
+                "hiringOrganization" : {
+                    "@type": "Organization",
+                    "name": "Tesco India",
+
+                                            "url": "https://www.tesco.com/",
+                    
+                                            "logo": "https://careers.tesco.com/portal/21/images/logo--hiring-organization-job.webp",
+                    
+                    "sameAs": "https://www.tesco.com/"
+                },
+
+                                    "identifier": {
+                                                    "name": "Senior Data Platform Engineer - Cyber Data Intelligence Platform",
+                        
+                                                    "value": 161687,
+                        
+                        "@type": "PropertyValue"
+                    },
+                
+                "jobLocation" : {
+                    "@type": "Place",
+                    "address": {
+                                                    "streetAddress": "Tesco Bengaluru Main Campus 81 & 82; EPIP Area, Whitefield",
+                        
+                                                    "addressLocality": "Bengaluru, Karnataka, India",
+                        
+                        
+                                                    "postalCode": "560066",
+                        
+                                                    "addressCountry": "India",
+                        
+                        "@type": "PostalAddress"
+                    }
+                },
+
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                                    "validThrough" : "2026-11-30T00:00:00+00:00",
+                
+                "title" : "Software Development Engineer II"
+            }
+        </script>                    </div>
+                </div>
+            </main>
+
+                        
+                            <footer class="footer" aria-label="Footer">
+                    <div class="footer__wrapper">
+                        <div class="footer__content">
+                            <div class="footer__usefull-links">
+                                <div class="footer__usefull-links__column">
+                                    <input type="checkbox" class="footer__usefull-links__button"/>
+
+                                    <h3 class="footer__usefull-links__title">
+                                        Our other websites                                    </h3>
+
+                                    <ul class="footer__usefull-links__list">
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tescoplc.com" target="_blank" rel="noopener noreferrer">
+                                                Tesco PLC                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com" target="_blank" rel="noopener noreferrer">
+                                                Tesco.com                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tescomobile.com" target="_blank" rel="noopener noreferrer">
+                                                Tesco Mobile                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tescoinsurance.com/" target="_blank" rel="noopener noreferrer">
+                                                Tesco Insurance                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="footer__usefull-links__column">
+                                    <input type="checkbox" class="footer__usefull-links__button"/>
+
+                                    <h3 class="footer__usefull-links__title">
+                                        Legal                                    </h3>
+
+                                    <ul class="footer__usefull-links__list">
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/terms-and-conditions" target="_blank" rel="noopener noreferrer">
+                                                Terms and conditions                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/cookies" target="_blank" rel="noopener noreferrer">
+                                                Cookies                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/privacy-policy" target="_blank" rel="noopener noreferrer">
+                                                Privacy policy                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/sitemap" target="_blank" rel="noopener noreferrer">
+                                                Sitemap                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="footer__usefull-links__column">
+                                    <input type="checkbox" class="footer__usefull-links__button"/>
+
+                                    <h3 class="footer__usefull-links__title">
+                                        Help and support                                    </h3>
+
+                                    <ul class="footer__usefull-links__list">
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/accessibility" target="_blank" rel="noopener noreferrer">
+                                                Accessibility information                                            </a>
+                                        </li>
+
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://www.tesco.com/careers/faqs-about-working-at-tesco" target="_blank" rel="noopener noreferrer">
+                                                FAQs                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="footer__usefull-links__column">
+                                    <input type="checkbox" class="footer__usefull-links__button"/>
+
+                                    <h3 class="footer__usefull-links__title">
+                                        Search and apply                                    </h3>
+
+                                    <ul class="footer__usefull-links__list">
+                                        <li class="footer__usefull-links__item">
+                                            <a class="footer__usefull-links__link" href="https://careers.tesco.com/careers/SearchJobs" target="_blank" rel="noopener noreferrer">
+                                                Job search                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="footer__social">
+                                <a class="footer__social__item" href="https://www.facebook.com/tesco" target="_blank" rel="noopener noreferrer" aria-label="X">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/_cms/21/image/footerSocialItemX/14?version=113873" alt="X Logo" loading="lazy" aria-hidden="true">
+                                </a>
+
+                                <a class="footer__social__item" href="https://www.linkedin.com/company/-tesco/mycompany/verification/" target="_blank" rel="noopener noreferrer" aria-label="Linkedin">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/portal/21/images/social-media--linkedin.webp" alt="Linkedin Logo" loading="lazy" aria-hidden="true">
+                                </a>
+
+                                <a class="footer__social__item" href="https://www.glassdoor.co.uk/Overview/Working-at-Tesco-EI_IE10250.11,16.htm" target="_blank" rel="noopener noreferrer" aria-label="Glassdoor">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/portal/21/images/social-media--glassdoor.webp" alt="Glassdoor Logo" loading="lazy" aria-hidden="true">
+                                </a>
+
+                                <a class="footer__social__item" href="https://uk.indeed.com/cmp/Tesco/about" target="_blank" rel="noopener noreferrer" aria-label="Indeed">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/portal/21/images/social-media--indeed.webp" alt="Indeed Logo" loading="lazy" aria-hidden="true">
+                                </a>
+
+                                <a class="footer__social__item" href="https://www.instagram.com/tesco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/portal/21/images/social-media--instagram.webp" alt="Instagram Logo" loading="lazy" aria-hidden="true">
+                                </a>
+
+                                <a class="footer__social__item" href="https://www.youtube.com/@TescoMedia" target="_blank" rel="noopener noreferrer" aria-label="Youtube">
+                                    <img class="footer__social__item__icon" src="https://careers.tesco.com/portal/21/images/social-media--youtube.webp" alt="Youtube Logo" loading="lazy" aria-hidden="true">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+
+                <div class="footer--copyright">
+                    <div class="footer--copyright__wrapper">
+                        <div class="footer--copyright__content">
+                            <div class="footer__rights">
+                                <span class="footer__rights__copy">
+                                    &copy; Tesco Careers 2026. All rights reserved.                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+
+        <script type='text/javascript'>    /**
+    ** This variable will define every property we need to pass to Templates core library as we can't define twig variables on JS files.
+    **/
+
+    var twigConfig = {
+        "pageParameters": {
+            "personSort": null,
+            "personSortDirection": null,
+            "jobSort": null,
+            "jobSortDirection": null,
+            "jobRecordsPerPage": "",
+            "personRecordsPerPage": ""
+        },
+        "languages": {"en":"EN (United Kingdom)","cs":"CZ (Czech Republic)","hu":"HU (Hungary)","sk":"SK (Slovakia)"},
+        "jobLabel": "job",
+        "STEP_INDEX": "" || null,
+        "wizardModalViewEnabled": "" || false,
+        "wizardHasErrors": "" || false,
+        "sortedBy": "Sorted by ",
+        "loading": "Loading ",
+        "plugins": {
+            "popper": {
+                "js": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/tippy/popper.min.js"
+            },
+            "tooltip": {
+                "js": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/tippy/tippy-bundle.umd.js",
+                "css": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/tippy/tippy.css"
+            },
+            "popup": {
+                "js": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/glightbox/glightbox.min.js",
+                "css": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/glightbox/glightbox.min.css"
+            },
+            "slider": {
+                "js": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/swiper/swiper-bundle.min.js",
+                "css": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/swiper/swiper-bundle.min.css"
+            },
+            "google": {
+                "jsMarkerCluster": "https://templates-static-assets.avacdn.net/jsLibrary/plugins/googlemaps/markerclusterer.js",
+                "apiKey": ""
+            }
+        },
+        "cdnRootPath": "https://templates-static-assets.avacdn.net/",
+        "menu": {"typeByDefault":"visible","itemsThreshold":8,"headerHeightDefault":5.5,"typeBelowBreakpoint":{"enabled":true,"type":"toggleable","breakpoint":1024},"toggleSide":"right","panelFrom":"right","panelEffect":"over"},
+        "search": {"typeByDefault":"visible","typeBelowBreakpoint":{"enabled":true,"type":"toggleable","breakpoint":1024,"preventTabsConflicts":true}},
+        "results": {"resultsDisplayTypeByDefault":"listed","resultsDisplayTypeBelowBreakpoint":{"enabled":true,"type":"grided","breakpoint":750},"resultsItemTypeByDefault":"result","resultsItemTypeBelowBreakpoint":{"enabled":true,"type":"card","breakpoint":750}},
+        "stickyAside": 0,
+        "stickyHeader": 1,
+        "stickyBanner": 0,
+        "page": {
+            "PORTAL_BASE_REAL_URL": "https://careers.tesco.com/portal/21",
+            "wizardPageBackTo": "",
+        },
+        "relatedJobs": {
+            "relatedJobsEnabled": 1,
+            "url": "https://careers.tesco.com/en_GB/careers/RelatedJobs?3_163_3=Software+Development+Engineer+II&amp;jobId=161687",
+            "selector": "#relatedJobs"
+        },
+        "convertDatesToUserTZ": {
+            "CSSClass": "timelocal",
+            "convertDatesToUserTZEnabled": 1,
+            "loggedUserTZ": Intl.DateTimeFormat().resolvedOptions().timeZone,
+            "weekday": "long",
+            "day": "numeric",
+            "month": "long",
+            "hour": "numeric",
+            "minute": "numeric",
+            "hour12": "1",
+        },
+        "userLang": "en_GB",
+        "breadcrumbsEnabled": 0,
+        "googleMapsEnabled": 0,
+        "googleMarkerClusterEnabled": 0,
+        "googleParameters": {
+            "dataUrl": "//careers.tesco.com/en_GB/careers/SearchJobsData/161687",
+            "centerLatitude": 0,
+            "centerLongitude": 0,
+            "startZoom": 3,
+            "infoWindowCSSClassDiv": "info-window",
+            "infoWindowCSSClassHeader": "info-window__header",
+            "infoWindowCSSClassLink": "link info-window__link"
+        },
+        "breadcrumbsEnabled": 0,
+        "languageSwitcherFlagsPath": "https://templates-static-assets.avacdn.net/assets/flags",
+        "enableLanguageSwitcherFlags": 0,
+        "enableSectionCollapsibleAccordionDisplay": 0,
+        "dataLayer": {
+            "jobId": 161687,
+            "pageURL": "https:\/\/careers.tesco.com\/en_GB\/careers\/JobDetail\/Software-Development-Engineer-II\/161687",
+            "uuid": "",
+            "pageTitle": "JobDetail",
+            "pageGroup": "JobDetail",
+            "jobTitle": "Software Development Engineer II",
+            "country": "UK",
+            "property": "career:uk:web:browser:prod",
+            "pageLanguage": "en-GB",
+            "jobLocation": "India",
+            "jobDepartment": "Tesco India",
+            "application": "prod",
+            "buildVersion": "1.0.0",
+            "deviceBreakpoint": "desktop"
+        }
+    };
+
+    var lightbox;
+    var slider;
+    var Templates;
+</script>
+        <script src="https://templates-static-assets.avacdn.net/jsLibrary/24.1/core.min.js" defer></script>
+        <script src="/portal/21/js/specifics.js?v=1791376696" defer></script>
+
+                                    <script type='text/javascript'>            document.addEventListener("TemplatesReady", function() {
+                // Start the data layer
+                window.dataLayer = window.dataLayer || [];
+
+                /* DataLayer push method */
+                window.dataLayer.push({
+                    'event': 'pageview',
+                    'pageData': {
+                        'pageTitle': twigConfig.dataLayer.pageTitle,
+                        'pageGroup': twigConfig.dataLayer.pageGroup,
+                        'pageURL': twigConfig.dataLayer.pageURL,
+                        'pageLanguage': twigConfig.dataLayer.pageLanguage
+                    },
+                    'jobData': {
+                        'jobId': twigConfig.dataLayer.jobId,
+                        'jobTitle': twigConfig.dataLayer.jobTitle,
+                        'jobLocation': twigConfig.dataLayer.jobLocation,
+                        'jobDepartment': twigConfig.dataLayer.jobDepartment
+                    },
+                    'platformData': {
+                        'country': twigConfig.dataLayer.country,
+                        'property': twigConfig.dataLayer.property,
+                        'deviceBreakpoint': twigConfig.dataLayer.deviceBreakpoint,
+                        'buildVersion': twigConfig.dataLayer.buildVersion,
+                        'application': twigConfig.dataLayer.application
+                    },
+                    'customerData': {
+                        'uuid': twigConfig.dataLayer.uuid
+                    }
+                });
+            });
+        </script>    
+        <script src="/portal/21/js/react.development.js?v=1791376696" defer></script>
+        <script src="/portal/21/js/react-dom.development.js?v=1791376696" defer></script>
+
+        <script type="text/javascript" src="https://www.ourtesco.com/dex-static-assets/accessibility-toolbar/snippet-buddy.js" defer crossorigin="anonymous"></script>
+    <script src="/portalpacks/web/js/session-popup.WVrc18Ac.js" type="module"></script><script>pjQuery(function() { var domManager = new DomManager(); domManager.run(); });</script><script type="text/javascript">
+        var service = EventManager.getInstance();
+</script><portal-data id="synapserBootstrap" data-enabled data-usePermanentConnection="true" data-pageSessionId data-applicationName="customPortal" data-applicationCode="customPortal_21" data-logoutUrl data-publicSessionName="511TPbjU-udFstywaE6UQ-oGNReJ" data-cortex="2" data-trackerCode="PpRl5tTo-CY3h7qBLeN5nh8jjUKO" data-packVersion="79bdab1677cc29d89eb60d0ace6f522285db03b9"></portal-data><portal-data id="replaceEmailShareButtonHref" data-jobdetailpagename="JobDetail"></portal-data><portal-data id="showAlertOnSessionExtend" data-title="Your session is about to expire" data-message="For the privacy and security of your information, sessions automatically end after a long period of inactivity." data-mainButton="Extend session" data-timeout="601000" data-okButton="Go back to homepage" data-isSynapserEnabled></portal-data><portal-data id="showAlertOnSessionIdleTimeout" data-title="Your session has expired" data-message="For the privacy and security of your information, sessions automatically end after a long period of inactivity." data-mainButton="Go back to homepage" data-timeout="901000" data-portalUrl="https://careers.tesco.com/en_GB/careers"></portal-data><portal-data id="showAlertOnSessionMaxLifetime" data-title="Your session has expired" data-message="For privacy and security reasons, your user session expired because it reached its maximum duration." data-mainButton="Go back to homepage" data-timeout="3601000" data-portalUrl="https://careers.tesco.com/en_GB/careers"></portal-data><portal-data id="sessionConfigData" data-checkInterval="600000" data-interceptorCheckInterval="1000" data-maxLifetimeVerificationMode="local" data-interceptorEnabled="1"></portal-data></body>
+</html>
+        
+
+                                        
+            
+
+        
+
+        
+
+        
+                    
+    
+    
+    
+    
+    
+
+        <script type="text/javascript" src="/portal/21/common-dependencies/vendor/templatesfeatures/externalcookies/assets/core-externalcookies.js?v=1791376696" defer></script>
+
+        <script type='text/javascript' nonce="5f1033ffa3a081b4c253b0413821f0186d6185b3644e4efed2cac24cfefd756a">        document.addEventListener("DOMContentLoaded", function() {
+            const cookieManager = new CookieManager('onetrust', {
+                hiddenClass: 'visibility--hidden',
+                htmlAttribute: 'data-category',
+                categoryMap: {"essential":"C0001","advertising":"adv01","experience":"exp01"},
+                debug: false
+            });
+        });
+    </script>

@@ -6,8 +6,22 @@
   },
   "status": 200
  },
+ "GET https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7647353002": {
+  "file": "8e54b920ac2ad94f",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
  "GET https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7955601002": {
   "file": "734431db283d2681",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8210383002": {
+  "file": "993e6a4dc4ecfbd2",
   "headers": {
    "content-type": "application/json"
   },
@@ -69,8 +83,29 @@
   },
   "status": 200
  },
+ "GET https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Engineer-II/161687": {
+  "file": "272974800e0f0890",
+  "headers": {
+   "content-type": "text/html;charset=UTF-8"
+  },
+  "status": 200
+ },
+ "GET https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Manager/200434": {
+  "file": "5206b97486bfecc5",
+  "headers": {
+   "content-type": "text/html;charset=UTF-8"
+  },
+  "status": 200
+ },
  "GET https://careers.tesco.com/en_GB/careers/JobDetail/Technical-Programme-Manager-Cyber/190974": {
   "file": "6300a4264e154aca",
+  "headers": {
+   "content-type": "text/html;charset=UTF-8"
+  },
+  "status": 200
+ },
+ "GET https://careers.tesco.com/en_GB/careers/JobDetail/software-Development-Engineer-III/203334": {
+  "file": "7df48ec9bb339b37",
   "headers": {
    "content-type": "text/html;charset=UTF-8"
   },

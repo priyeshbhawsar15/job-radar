@@ -37,9 +37,9 @@ def test_captured_role_sections_are_valid_without_losing_qualifications(board, f
         from job_radar.services.workday_detail import clean_workday_html
 
         original = clean_workday_html(json.loads(original)["jobPostingInfo"]["jobDescription"])
-    # Since 2026-11-21 "What You'll Own" is a recognised role heading everywhere, so
-    # Supabase no longer needs board scoping; the others still do.
-    assert description_is_valid(original) is (board in {"Supabase"})
+    # Since 2026-11-21 these pass generically ("What You'll Own" heading; candidate-
+    # directed "you will <duty>" sentences); the others still need board scoping.
+    assert description_is_valid(original) is (board in {"Supabase", "McD"})
     normalized = normalize_detail_sections(original, board)
     assert description_is_valid(normalized)
     assert len(normalized) >= len(original)
@@ -97,7 +97,7 @@ def test_exact_workday_cleaner_and_scoped_boundaries(board, slug, accepted):
     native = clean_workday_html(payload["jobPostingInfo"]["jobDescription"])
     # Generic since 2026-11-21: Amgen's "Roles and Responsibilities" heading, and
     # Walmart's "About Team" no longer being treated as company boilerplate.
-    assert description_is_valid(native) is (board in {"Amgen", "Walmart"})
+    assert description_is_valid(native) is (board in {"Amgen", "Walmart", "JioStar"})
     assert description_is_valid(normalize_detail_sections(native, board)) is accepted
 
 
@@ -207,7 +207,8 @@ def test_oracle_exact_requisition_preserves_duties_and_skills(number):
     item = find_oracle_item(payload, number)
     assert item is not None
     native = compose_oracle_description(item)
-    assert not description_is_valid(native)
+    # Generic since 2026-11-21: candidate-directed duty sentences are recognised.
+    assert description_is_valid(native)
     normalized = normalize_detail_sections(native, "Oracle")
     assert description_is_valid(normalized)
     assert "Job Responsibilities" in normalized and "Mandatory Skills" in normalized

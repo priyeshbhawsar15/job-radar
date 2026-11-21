@@ -142,11 +142,15 @@ _DUTY_SUBJECT = re.compile(
 # Requires a second-person subject AND a duty verb; company "our team will" prose
 # does not qualify.
 _CANDIDATE_DUTY = re.compile(
-    r"^(?:in this role,?\s+)?(?:as an?\s+.{3,60}?,?\s+)?you(?:(?:'|’)ll| will)\s+(?:\w+\s+){0,3}?"
-    + _DUTY_ACTION.pattern,
+    r"^(?:in this role,?\s+)?(?:as (?:an?|one of(?: the)?)\s+.{3,60}?,?\s+)?you(?:(?:'|’)ll| will)\s+(?:\w+\s+){0,3}?"
+    r"(?:" + _DUTY_ACTION.pattern + r"|lead(?:ing)?|driv(?:e|ing)|own(?:ing)?|manag(?:e|ing)|deliver(?:ing)?)\b",
     re.IGNORECASE,
 )
 _BULLET = re.compile(r"^(?:[•*–-]|\d+[.)])\s*")
+# Standalone short role headings ("The Role :", "The Opportunity"). Kept separate from
+# _ROLE_SECTION so prose that merely starts "The role requires…" is not a heading.
+_SHORT_ROLE_HEADING = re.compile(r"^(?:the role|the opportunity|the position)\s*:?\s*$", re.IGNORECASE)
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
 # Exact observed provider templates. Insert section boundaries while retaining every
 # line of source content, including the qualification section for consumers.
@@ -309,6 +313,9 @@ def description_is_valid(text: Optional[str], *, title: str = "", board_name: st
     unheaded_bullets = 0
     for raw in lines:
         line = _BULLET.sub("", raw).strip()
+        if len(line) < 40 and _SHORT_ROLE_HEADING.match(line):
+            section = "role"
+            continue
         role_match = _ROLE_SECTION.match(line)
         if role_match:
             section = "role"
@@ -322,7 +329,7 @@ def description_is_valid(text: Optional[str], *, title: str = "", board_name: st
             continue
         # A sentence opening "(As a <role>,) you will <duty verb>" is candidate-directed
         # even inside long prose that incidentally mentions "our company".
-        if section == "unknown" and _CANDIDATE_DUTY.match(line):
+        if section == "unknown" and any(_CANDIDATE_DUTY.match(sentence) for sentence in _SENTENCE_SPLIT.split(line)):
             role_duties += 1
             continue
         if _BOILERPLATE_LINE.search(line):

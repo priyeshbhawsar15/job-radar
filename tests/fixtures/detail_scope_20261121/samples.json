@@ -245,5 +245,70 @@
    "target_url": "https://job-boards.greenhouse.io/druva"
   },
   "err": "description_invalid"
+ },
+ {
+  "url": "https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Engineer-II/161687",
+  "title": "Software Development Engineer Ii",
+  "company": "Tesco",
+  "board": "Tesco",
+  "family": "avature",
+  "cfg": {
+   "target_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/?748_location_place=Bengaluru,%20Karnataka,%20India&748_location_radius=200&748_location_coordinates=[12.98,77.59]&12328=[587056]&12328_format=25911&59964=[4196244]&59964_format=26080&listFilterMode=1&jobSort=postedDate&jobSortDirection=ASC&jobRecordsPerPage=10&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://careers.tesco.com/en_GB/careers/JobDetail/software-Development-Engineer-III/203334",
+  "title": "Software Development Engineer Iii",
+  "company": "Tesco",
+  "board": "Tesco",
+  "family": "avature",
+  "cfg": {
+   "target_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/?748_location_place=Bengaluru,%20Karnataka,%20India&748_location_radius=200&748_location_coordinates=[12.98,77.59]&12328=[587056]&12328_format=25911&59964=[4196244]&59964_format=26080&listFilterMode=1&jobSort=postedDate&jobSortDirection=ASC&jobRecordsPerPage=10&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://careers.tesco.com/en_GB/careers/JobDetail/Software-Development-Manager/200434",
+  "title": "Software Development Manager",
+  "company": "Tesco",
+  "board": "Tesco",
+  "family": "avature",
+  "cfg": {
+   "target_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/?748_location_place=Bengaluru,%20Karnataka,%20India&748_location_radius=200&748_location_coordinates=[12.98,77.59]&12328=[587056]&12328_format=25911&59964=[4196244]&59964_format=26080&listFilterMode=1&jobSort=postedDate&jobSortDirection=ASC&jobRecordsPerPage=10&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8210383002",
+  "title": "Senior Software Engineer (App-Framework)",
+  "company": "Databricks",
+  "board": "Databricks",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/databricks"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002",
+  "title": "Senior Software Engineer- Networking",
+  "company": "Databricks",
+  "board": "Databricks",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/databricks"
+  },
+  "err": "description_invalid"
  }
 ]

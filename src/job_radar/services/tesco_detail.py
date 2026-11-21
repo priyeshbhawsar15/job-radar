@@ -54,7 +54,9 @@ def parse_tesco_detail(raw_html: str, req: DetailRequest) -> DetailResult:
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
     # Avature wraps lines mid-sentence; join before counting narrative duties.
     prose = re.sub(r"\s+", " ", text[:5000])
-    if len(_NARRATIVE_DUTY.findall(prose)) < 3:
+    # Narrative role-holder duties, or the shared role-section/bullet validator (list
+    # items now keep "• " markers). Identity and advertised-role checks ran above.
+    if len(_NARRATIVE_DUTY.findall(prose)) < 3 and not description_is_valid(text, title=req.title, board_name="Tesco"):
         return DetailResult.empty(ERR_DESCRIPTION_INVALID)
     description = "Responsibilities\n" + text
     description = re.sub(r"(?im)^(Experience relevant for this job:)\s*$", r"Qualifications\n\1", description, count=1)

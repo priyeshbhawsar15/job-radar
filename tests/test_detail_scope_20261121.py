@@ -59,7 +59,7 @@ async def replay(sample, board_name=None):
 def test_fixture_set_covers_targets_and_controls():
     accepted = [u for u, e in EXPECTED.items() if e["accepted"]]
     rejected = [u for u, e in EXPECTED.items() if not e["accepted"]]
-    assert len(SAMPLES) == 19 and len(accepted) == 15 and len(rejected) == 4
+    assert len(SAMPLES) == 24 and len(accepted) == 20 and len(rejected) == 4
     assert all(s["err"] for s in SAMPLES), "every sample failed in production before this fix"
 
 

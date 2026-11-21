@@ -12,6 +12,19 @@ from job_radar.services.detail_contracts import (
 )
 
 _PATH = re.compile(r"^/en_GB/careers/JobDetail/[^/]+/(\d+)/?$", re.I)
+# Tesco bodies are narrative prose. Count sentences where the candidate (or the
+# role-holder, "They"/"In this role") is the subject of a duty verb.
+_NARRATIVE_DUTY = re.compile(
+    r"\b(?:you|you['’]ll|you will|they|in this role,? you(?: will)?)\s+(?:\w+\s+){0,3}?"
+    r"(?:own|guide|build|design|deliver|solve|write|contribute|set|innovate|lead|define|govern|"
+    r"drive|develop|manage|partner|operate|translate|work|shape|support|ensure|mentor|coach|"
+    r"collaborate|architect|implement|oversee|be responsible)\b",
+    re.I,
+)
+
+
+def _title_key(value: str) -> str:
+    return re.sub(r"\W+", "", value).casefold()
 
 
 def parse_tesco_detail(raw_html: str, req: DetailRequest) -> DetailResult:
@@ -28,7 +41,7 @@ def parse_tesco_detail(raw_html: str, req: DetailRequest) -> DetailResult:
     title = jp.get("title")
     if (not isinstance(identifier, dict) or str(identifier.get("value")) != match.group(1)
             or not isinstance(title, str) or not title.strip()
-            or title.casefold().strip() != req.title.casefold().strip()):
+            or _title_key(title) != _title_key(req.title)):
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
     raw = jp.get("description")
     if not isinstance(raw, str) or not raw.strip():
@@ -39,8 +52,9 @@ def parse_tesco_detail(raw_html: str, req: DetailRequest) -> DetailResult:
     advertised = re.search(r"(?i)we['’]re looking for an experienced ([^.\n]{8,90}?) with \d", text[:1200])
     if advertised and title.casefold() not in advertised.group(1).casefold():
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
-    lead = re.match(r"(?is)^As a (?:Principal )?Software Development Engineer, you\b", text)
-    if not lead or len(re.findall(r"\b(?:you|I)\s+(?:own|guide|build|design|deliver|solve|write|contribute|set|innovate)\b", text[:3500], re.I)) < 3:
+    # Avature wraps lines mid-sentence; join before counting narrative duties.
+    prose = re.sub(r"\s+", " ", text[:5000])
+    if len(_NARRATIVE_DUTY.findall(prose)) < 3:
         return DetailResult.empty(ERR_DESCRIPTION_INVALID)
     description = "Responsibilities\n" + text
     description = re.sub(r"(?im)^(Experience relevant for this job:)\s*$", r"Qualifications\n\1", description, count=1)

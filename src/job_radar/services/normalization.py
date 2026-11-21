@@ -11,6 +11,7 @@ from sqlalchemy import select, delete
 
 from job_radar.db.session import AsyncSessionLocal
 from job_radar.db.models.candidate import CandidateJob, RunCandidate
+from job_radar.db.models.board import Board
 from job_radar.db.models.run import PipelineRun, BoardRun, ExecutionAttempt
 from job_radar.adapters.base import ExtractedCandidate
 from job_radar.services.detail_extractor import detail_extractor, description_is_valid
@@ -114,6 +115,13 @@ class NormalizationService:
             source_scope = provider_config.get("source_country_scope") or provider_config.get("country_scope") or provider_config.get("location_country_scope")
             source_evidence = provider_config.get("source_scope_evidence") or provider_config.get("scope_evidence")
 
+        # Board-scoped section rules are keyed by the board's own name. Adapters may
+        # persist a different provider company string (Talent500: "Marriott Tech
+        # Accelerator" for board "Marriott Tech"), which silently disabled them.
+        async with self.session_factory() as scope_session:
+            board_row = await scope_session.get(Board, board_id)
+            scope_name = board_row.name if board_row else None
+
         async with self.session_factory() as session:
             for item in extracted_candidates:
                 title_capped = item.title.strip()[:500]
@@ -135,7 +143,7 @@ class NormalizationService:
                 emp_type = (item.employment_type.strip() if item.employment_type else "Full-time")[:200]
                 dept = (item.department.strip() if item.department else "Engineering")[:200]
                 raw_desc = item.extra_payload.get("description")
-                valid_extra_desc = raw_desc[:40000] if raw_desc and description_is_valid(raw_desc, title=title_capped, board_name=company_capped) else None
+                valid_extra_desc = raw_desc[:40000] if raw_desc and description_is_valid(raw_desc, title=title_capped, board_name=scope_name or company_capped) else None
                 provider_evidence = item.location_provider_evidence
                 if provider_evidence is not None or source_scope:
                     provider_evidence_data, provider_evidence_json = _serialize_provider_location_evidence(
@@ -167,14 +175,14 @@ class NormalizationService:
                     existing_job.india_eligible = eval_res.eligible
                     existing_job.india_exclusion_reason = eval_res.reason
                     if valid_extra_desc:
-                        if not existing_job.description or not description_is_valid(existing_job.description, title=existing_job.title, board_name=existing_job.company) or len(valid_extra_desc) > len(existing_job.description or ""):
+                        if not existing_job.description or not description_is_valid(existing_job.description, title=existing_job.title, board_name=scope_name or existing_job.company) or len(valid_extra_desc) > len(existing_job.description or ""):
                             existing_job.description = valid_extra_desc
                             existing_job.detail_enrichment_status = "succeeded"
                             existing_job.detail_enriched_at = datetime.now(timezone.utc)
                             existing_job.detail_enrichment_error_code = None
                     outcome = "re_observed"
 
-                    if not existing_job.description or not description_is_valid(existing_job.description, title=existing_job.title, board_name=existing_job.company):
+                    if not existing_job.description or not description_is_valid(existing_job.description, title=existing_job.title, board_name=scope_name or existing_job.company):
                         existing_job.detail_enrichment_status = "pending"
                         to_enrich[candidate_id] = (candidate_id, url_capped, company_capped, title_capped)
                     else:
@@ -262,7 +270,7 @@ class NormalizationService:
                     try:
                         result = await self.detail_extractor.fetch_and_enrich(
                             public_apply_url=url,
-                            board_name=company,
+                            board_name=scope_name or company,
                             title=title,
                             family=family,
                             provider_config=provider_config,
@@ -276,7 +284,7 @@ class NormalizationService:
                         job = res.scalar_one_or_none()
                         if job:
                             job.detail_enrichment_attempts = (job.detail_enrichment_attempts or 0) + 1
-                            if result and not getattr(result, "error_code", None) and hasattr(result, "description") and result.description and description_is_valid(result.description, title=title, board_name=company):
+                            if result and not getattr(result, "error_code", None) and hasattr(result, "description") and result.description and description_is_valid(result.description, title=title, board_name=scope_name or company):
                                 job.description = result.description[:40000]
                                 if result.location and result.location.strip() not in ("India", "in", "pageData", ""):
                                     job.location = result.location.strip()[:200]

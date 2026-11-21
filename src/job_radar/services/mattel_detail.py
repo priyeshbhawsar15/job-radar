@@ -28,7 +28,8 @@ def parse_mattel_detail(raw_html: str, req: DetailRequest) -> DetailResult:
     if not isinstance(title, str) or not title.strip():
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
     source_title = html.unescape(title).strip()
-    if not req.title.casefold().startswith(source_title.casefold()):
+    # Listing titles append "<City>, <State> <date>" and may keep HTML entities.
+    if not html.unescape(req.title).strip().casefold().startswith(source_title.casefold()):
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
     description_raw = jp.get("description")
     if not isinstance(description_raw, str) or not description_raw.strip():

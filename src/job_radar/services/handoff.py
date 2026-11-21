@@ -13,6 +13,7 @@ from job_radar.config import settings
 from job_radar.db.session import AsyncSessionLocal
 from job_radar.db.models.handoff import HandoffOutbox, HandoffAttempt
 from job_radar.db.models.candidate import CandidateJob
+from job_radar.db.models.board import Board
 from job_radar.services.detail_extractor import description_is_valid
 from job_radar.services.settings_store import load_settings
 from job_radar.services.location import evaluate_location
@@ -234,9 +235,11 @@ class HandoffProcessor:
                         # Never dispatch failed/thin content or replace it with fabricated
                         # position-details prose. Keep board-scoped validation consistent
                         # with ingestion and manual retry (including multilingual roles).
+                        scope_board = await session.get(Board, cand.board_id)
+                        scope_name = scope_board.name if scope_board else cand.company
                         if (cand.detail_enrichment_status != "succeeded"
                                 or cand.detail_enrichment_error_code
-                                or not description_is_valid(cand.description, title=cand.title, board_name=cand.company)):
+                                or not description_is_valid(cand.description, title=cand.title, board_name=scope_name)):
                             record.state = "held"
                             record.next_retry_at = None
                             attempt.safe_outcome = "rejected"

@@ -1,0 +1,429 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+	<meta charset="utf-8"/>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+    
+    
+    <meta name="description" content="Learn more about applying for Software Engineer - Retail, POS &amp; Payments Operations at Mattel"/>
+	<meta name="format-detection" content="telephone=no"/>
+	<title>Software Engineer - Retail, POS &amp; Payments Operations at Mattel</title>
+	
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:title" content="Software Engineer - Retail, POS &amp; Payments Operations at Mattel" />
+        <meta property="og:description" content="Learn more about applying for Software Engineer - Retail, POS &amp; Payments Operations at Mattel" />
+            <meta property="og:image" content="https://tbcdn.talentbrew.com/company/2015/v1_0/img/OG_img.jpg" />
+    
+
+    
+    
+    
+    <link rel="stylesheet" href="//tbcdn.talentbrew.com/company/2015/css/55251-GST.css" ></link>
+     
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    
+    
+    <link rel="stylesheet" type="text/css" href="https://tbcdn.talentbrew.com/company/2015/v2_0/css/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://tbcdn.talentbrew.com/company/2015/v2_0/css/accessible-slick-theme.min.css">
+
+
+
+    
+        <link rel="shortcut icon" href="//tbcdn.talentbrew.com/company/2015/v1_0/img/logo-mattel.png" type="image/.png"/>
+    
+              <link rel="canonical" href="https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832" />
+              <link rel="alternate" hreflang="fr-ca" href="https://jobs.mattel.com/fr-ca/emploi/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832" />
+        
+	<script async="async" src="//consent.trustarc.com/notice?domain=mattel.com&c=teconsent&js=bb&noticeType=bb&text=true&irmlink=irmc" crossorigin=""></script>
+
+  
+    
+    
+<meta name="pla" content="true" data-cmid="2" data-tm="NVH5CSJ" data-s="G-2S9W088J1E" data-ff-ga4tc="False">
+<meta name="meas" content="ga4">
+<meta name="ga4sid" content="G-2S9W088J1E">
+<meta name="ff-ga4tc" content="False" />
+<meta name="hostName" content="jobs.mattel.com">
+<meta name="career-site-full-domain" content="jobs.mattel.com">
+<meta name="cookie-management" content="TrustArc" data-cmid="2" data-stype="LocationBased" data-ae="Modal" data-cdnv="//tbcdn.talentbrew.com/" data-ct="We use cookies and other tracking technologies to support navigation, to improve our products and services, to support our marketing activities and to provide content from third parties.To manage your preferences, select &quot;Manage Settings&quot; or choose &quot;Accept&quot; to consent to the use of Cookies." data-abt="Accept" data-mpt="Manage Settings" data-xb="False" data-rb="False" data-rbt="Reject" data-ulc="en" data-gpc="False" data-ot-config="False">
+
+<script src="//tbcdn.talentbrew.com/js/client/headutil.js" ></script>
+
+<script src="//tbcdn.talentbrew.com/js/client/plumrnizr-a.js" ></script>
+
+
+
+
+	<meta name="career-site-platform-domain-id" content="3526">
+	<meta name="career-site-company-domain-id" content="1794">
+
+<script src="//tbcdn.talentbrew.com/js/client/head-analytics.js" ></script>
+
+
+
+    <meta name="ff-client-sc" content="True" />
+    <meta name="ff-personalization-sc" content="True">
+    <meta name="ff-disable-source-fix" content="False">
+<script src="//tbcdn.talentbrew.com/js/client/js-featureflag.js" ></script>
+<script src="//tbcdn.talentbrew.com/bundles/cookiemanagement.js" ></script>
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"JobPosting","baseSalary":{"@type":"MonetaryAmount","currency":"","value":{"@type":"QuantitativeValue","unitText":""}},"datePosted":"2026-11-19","description":"<p><strong>CREATIVITY IS OUR SUPERPOWER.</strong>&#xa0;It’s our heritage and it’s also our future. Because we don’t just make toys. We create innovative products and experiences that inspire fans, entertain audiences and develop children through play. Mattel is at its best when every member of our team feels respected, included, and heard—when everyone can show up as themselves and do their best work every day. We value and share an infinite range of ideas and voices that evolve and broaden our perspectives with a reach that extends into all our brands, partners, and suppliers.</p><br/><p>Position Summary</p><p>We are looking for a <strong>Software Engineer – Retail, POS &amp; Payments Operations</strong> to provide hands-on production support for business-critical retail, Point-of-Sale (POS), payment, hospitality, and digital commerce platforms.</p><p>The role will primarily support <strong>Retail applications, Salesforce POS, Adyen Payments, InfoGenesis, BentoBox</strong>, and associated integrations and business workflows.</p><p>The engineer will be responsible for ensuring platform stability, monitoring production transactions and integrations, resolving incidents, supporting production deployments, managing service requests, coordinating with vendors, and continuously improving retail production operations.</p><p>Key Responsibilities</p><ul><li>Provide L2 production support for <strong>retail applications, Salesforce POS, Adyen Payments, InfoGenesis, BentoBox</strong>, and associated systems.</li><li>Monitor production health, transactions, integrations, scheduled processes, and critical retail workflows.</li><li>Support Salesforce POS operational processes and troubleshoot POS-related application and integration issues.</li><li>Monitor and troubleshoot <strong>Adyen payment transactions</strong> and associated payment integrations.</li><li>Investigate payment authorization, capture, refund, settlement, reconciliation, and transaction-processing issues as applicable to supported workflows.</li><li>Support <strong>InfoGenesis</strong> production operations and troubleshoot POS, transaction, configuration, and integration issues.</li><li>Support <strong>BentoBox</strong> and associated digital/customer-facing retail or hospitality workflows.</li><li>Troubleshoot application, API, integration, data, transaction, and connectivity-related issues.</li><li>Perform log analysis, impact assessment, technical triage, and issue escalation.</li><li>Manage incidents through resolution in accordance with defined SLA requirements.</li><li>Participate in major incident calls and coordinate with internal technical teams and external vendors.</li><li>Participate in Problem Management and RCA for recurring and critical incidents.</li><li>Execute approved production data/configuration corrections where required.</li><li>Manage operational service requests and access requirements.</li><li>Support production changes and biweekly sprint deployments.</li><li>Validate deployment prerequisites, implementation plans, rollback plans, and required approvals.</li><li>Perform production smoke testing and post-deployment validation.</li><li>Coordinate with external vendors for product defects, service degradation, and platform-related issues.</li><li>Track vendor cases and escalations through resolution.</li><li>Support periodic user access reviews and internal audit activities.</li><li>Maintain SOPs, production runbooks, troubleshooting guides, escalation matrices, and support documentation.</li><li>Participate in KT sessions and production-readiness activities for new functionality and platforms.</li><li>Support critical retail events and high-volume business periods as required.</li><li>Identify opportunities to automate health checks, transaction validation, monitoring, and operational processes.</li><li>Participate in rotational weekday shifts and weekend/on-call production support.</li></ul><br/><p>Required Skills &amp; Qualifications</p><ul><li>Bachelor’s degree in Computer Science, Information Technology, Information Systems, or related discipline, or equivalent experience.</li><li>4–6 years of production support/application operations experience.</li><li>Experience supporting <strong>retail, POS, payment, eCommerce, or hospitality technology platforms</strong>.</li><li>Experience with or strong knowledge of retail/POS transaction workflows.</li><li>Experience troubleshooting APIs, integrations, transaction failures, and application logs.</li><li>Understanding of payment-processing workflows.</li><li>Experience with Incident, Problem, Change, and Service Request Management.</li><li>Experience with production deployments and release validation.</li><li>Familiarity with ServiceNow, Jira, Confluence, GitLab/GitHub, and CI/CD processes.</li><li>Strong analytical, troubleshooting, and stakeholder communication skills.</li></ul><p>Preferred Platform Skills</p><p>Experience with one or more of the following is highly desirable:</p><ul><li><strong>Salesforce POS</strong></li><li><strong>Adyen Payments</strong></li><li><strong>InfoGenesis</strong></li><li><strong>BentoBox</strong></li><li>Retail/POS platforms</li><li>Payment gateways/processors</li><li>REST APIs and third-party integrations</li></ul><p>Additional Preferred Skills</p><ul><li>Understanding of payment authorization, capture, refund, settlement, and reconciliation processes.</li><li>Experience supporting high-volume retail/POS environments.</li><li>Experience coordinating with SaaS and technology vendors.</li><li>Monitoring and observability experience.</li><li>Basic SQL and scripting/automation knowledge.</li><li>ITIL/ITSM knowledge.</li></ul><p>Key Success Measures</p><ul><li>Retail and POS platform availability</li><li>Payment-processing reliability</li><li>Incident SLA adherence</li><li>Successful production deployments</li><li>Reduction in recurring transaction failures</li><li>Timely vendor issue resolution</li><li>Operational readiness during critical retail events</li><li>Audit and access-management compliance</li><li>Increased automation and proactive monitoring</li></ul><p>&#xa0;</p><p>**Comfortable with rotational shifts (includes night shifts as well)**</p><p>&#xa0;</p><br/> <p>Don’t meet every single requirement?&#xa0;At Mattel, we are dedicated to an inclusive workplace and a culture of belonging. If you’re excited about this role but your past experience doesn’t align perfectly with every qualification in the job description, we still encourage you to apply. You may be just the right candidate for this or other roles.<br> <br> <strong>How We Work:</strong><br> We are a purpose driven company aiming to empower generations to explore the wonder of childhood and reach their full potential. We live up to our purpose employing the following behaviors:</p><ul><li><strong>We collaborate:</strong>&#xa0;Being a part of Mattel means being part of one team with shared values and common goals. Every person counts and working closely together always brings better results. Partnership is our process and our collective capabilities is our superpower.</li><li><strong>We innovate:</strong>&#xa0;At Mattel we always aim to find new and better ways to create innovative products and experiences. No matter where you work in the organization, you can always make a difference and have real impact. We welcome new ideas and value new initiatives that challenge conventional thinking.</li><li><strong>We execute:</strong>&#xa0;We are a performance-driven company. We strive for excellence and are focused on pursuing best-in-class outcomes. We believe in accountability and ownership and know that our people are at their best when they are empowered to create and deliver results.</li></ul><p><strong>Our Approach to Flexible Work:</strong><br> We embrace a flexible work model designed to empower a culture of growth, optimism, and wellbeing, where every employee can reach their full potential. Combining purposeful in-person collaboration with flexibility, our focus is to optimize performance and drive connection for moments that matter.</p><p><strong>Who We Are:</strong><br> Mattel is a leading global toy and family entertainment company and owner of one of the most iconic brand portfolios in the world. We engage consumers and fans through our franchise brands, including Barbie, Hot Wheels, Fisher-Price, American Girl, Thomas &amp; Friends, UNO, Masters of the Universe, Matchbox, Monster High, MEGA and Polly Pocket, as well as other popular properties that we own or license in partnership with global entertainment companies. Our offerings include toys, content, consumer products, digital and live experiences.&#xa0;Our products are sold in collaboration with the world’s leading retail and ecommerce companies. Since its founding in 1945, Mattel is proud to be a trusted partner in empowering generations to explore the wonder of childhood and reach their full potential.</p><p>Mattel’s award-winning workplace culture has been recognized by Forbes, Fast Company, Newsweek, Great Place to Work, TIME, and more.</p><p>Visit us at&#xa0;<a href='https://jobs.mattel.com/' rel='noopener noreferrer'>https://jobs.mattel.com/</a>&#xa0;and&#xa0;<a href='http://www.instagram.com/MattelCareers/' rel='noopener noreferrer'>www.instagram.com/MattelCareers</a>.<br> <br> Mattel is an Equal Opportunity Employer where we want you to bring your authentic self to work every day. We welcome all job seekers, and all applicants will receive consideration for employment.</p><p>Videos to watch:<br> <a href='https://youtu.be/gWyvtJNrMno' rel='noopener noreferrer'>The Culture at Mattel</a><br> <a href='https://corporate.mattel.com/philanthropy' rel='noopener noreferrer'>Corporate Philanthropy</a></p>","employmentType":"other","identifier":{"@type":"PropertyValue","name":"Job ID","value":"R237633"},"industry":"Retail","qualifications":"<p>Required Skills &amp; Qualifications</p><ul><li>Bachelor’s degree in Computer Science, Information Technology, Information Systems, or related discipline, or equivalent experience.</li><li>4–6 years of production support/application operations experience.</li><li>Experience supporting <strong>retail, POS, payment, eCommerce, or hospitality technology platforms</strong>.</li><li>Experience with or strong knowledge of retail/POS transaction workflows.</li><li>Experience troubleshooting APIs, integrations, transaction failures, and application logs.</li><li>Understanding of payment-processing workflows.</li><li>Experience with Incident, Problem, Change, and Service Request Management.</li><li>Experience with production deployments and release validation.</li><li>Familiarity with ServiceNow, Jira, Confluence, GitLab/GitHub, and CI/CD processes.</li><li>Strong analytical, troubleshooting, and stakeholder communication skills.</li></ul><p>Preferred Platform Skills</p><p>Experience with one or more of the following is highly desirable:</p><ul><li><strong>Salesforce POS</strong></li><li><strong>Adyen Payments</strong></li><li><strong>InfoGenesis</strong></li><li><strong>BentoBox</strong></li><li>Retail/POS platforms</li><li>Payment gateways/processors</li><li>REST APIs and third-party integrations</li></ul><p>Additional Preferred Skills</p><ul><li>Understanding of payment authorization, capture, refund, settlement, and reconciliation processes.</li><li>Experience supporting high-volume retail/POS environments.</li><li>Experience coordinating with SaaS and technology vendors.</li><li>Monitoring and observability experience.</li><li>Basic SQL and scripting/automation knowledge.</li><li>ITIL/ITSM knowledge.</li></ul><p>Key Success Measures</p><ul><li>Retail and POS platform availability</li><li>Payment-processing reliability</li><li>Incident SLA adherence</li><li>Successful production deployments</li><li>Reduction in recurring transaction failures</li><li>Timely vendor issue resolution</li><li>Operational readiness during critical retail events</li><li>Audit and access-management compliance</li><li>Increased automation and proactive monitoring</li></ul><p>&#xa0;</p><p>**Comfortable with rotational shifts (includes night shifts as well)**</p><p>&#xa0;</p>","title":"Software Engineer - Retail, POS & Payments Operations","url":"https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832","directApply":false,"hiringOrganization":{"@type":"Organization","name":"MattelInc"},"jobLocation":[{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"","addressCountry":"in","streetAddress":"1804, 18th Floor, Gowra Palladium","postalCode":"500081"}}]}</script>
+<meta name="msapplication-config" content="none"> 
+
+		<meta property="og:title" content="Software Engineer - Retail, POS &amp; Payments Operations at Mattel">
+		<meta name="twitter:title" content="Software Engineer - Retail, POS &amp; Payments Operations at Mattel">
+		<meta property="og:description" content="Learn more about applying for Software Engineer - Retail, POS &amp; Payments Operations at Mattel">
+		<meta name="twitter:description" content="Learn more about applying for Software Engineer - Retail, POS &amp; Payments Operations at Mattel">
+	<meta name="site-page-timestamp" content="11/21/2026 1:31:21&#x202F;AM">
+	<meta name="icinga2-client-host" content="jobs.mattel.com">
+	<meta name="icinga2-machine-name" content="careersites-group4-5bf867b9b7-9mczg">
+	<meta name="get-tracking-site-type" content="NewFull">
+	<meta name="get-tracking-orgnaic-tags" content="" data-outmode="true">
+	<meta name="get-tracking-organic-tags" content="">
+	<meta name="get-tracking-optimized-tracking" content="True">
+	<meta name="search-importer-version" content="2">
+	<meta name="search-client-type" content="SearchAsService">
+	<meta name="search-visitor-id" content="SearchVisitorId">
+	<meta name="search-session-id" content="SearchSessionId">
+	<meta name="search-analytic-enabled" content="0">
+	<meta name="search-analytics-url" content="https://jobs-search-analytics.prod.use1.radancy.net">
+	<meta name="site-tenant-id" content="2015">
+	<meta name="site-organization-id" content="2015">
+	<meta name="site-id" content="55251">
+	<meta name="site-theme-id" content="184250">
+	<meta name="site-page-id" content="761749">
+	<meta name="site-type-id" content="NewFull">
+	<meta name="site-page-type" content="Job Details">
+	<meta name="career-site-page-type" content="JobDetails">
+	<meta name="site-admin-env" content="prod">
+	<meta name="site-current-language" content="en">
+		<meta name="personalization-categories-locations" content="[{&quot;Category&quot;:&quot;61651&quot;,&quot;Location&quot;:{&quot;Path&quot;:&quot;1269750-1254788-1269844-1269843&quot;,&quot;FacetType&quot;:4},&quot;CustomFacet&quot;:{&quot;CustomFacetValue&quot;:&quot;&lt;p&gt;Don&#x2019;t meet every single requirement?&amp;#xa0;At Mattel, we are dedicated to an inclusive workplace and a culture of belonging. If you&#x2019;re excited about this role but your past experience doesn&#x2019;t align perfectly with every qualification in the job description, we still encourage you to apply. You may be just the right candidate for this or other roles.&lt;br&gt;&#xA;&lt;br&gt;&#xA;&lt;strong&gt;How We Work:&lt;/strong&gt;&lt;br&gt;&#xA;We are a purpose driven company aiming to empower generations to explore the wonder of childhood and reach their full potential. We live up to our purpose employing the following behaviors:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;We collaborate:&lt;/strong&gt;&amp;#xa0;Being a part of Mattel means being part of one team with shared values and common goals. Every person counts and working closely together always brings better results. Partnership is our process and our collective capabilities is our superpower.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;We innovate:&lt;/strong&gt;&amp;#xa0;At Mattel we always aim to find new and better ways to create innovative products and experiences. No matter where you work in the organization, you can always make a difference and have real impact. We welcome new ideas and value new initiatives that challenge conventional thinking.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;We execute:&lt;/strong&gt;&amp;#xa0;We are a performance-driven company. We strive for excellence and are focused on pursuing best-in-class outcomes. We believe in accountability and ownership and know that our people are at their best when they are empowered to create and deliver results.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;strong&gt;Our Approach to Flexible Work:&lt;/strong&gt;&lt;br&gt;&#xA;We embrace a flexible work model designed to empower a culture of growth, optimism, and wellbeing, where every employee can reach their full potential. Combining purposeful in-person collaboration with flexibility, our focus is to optimize performance and drive connection for moments that matter.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Who We Are:&lt;/strong&gt;&lt;br&gt;&#xA;Mattel is a leading global toy and family entertainment company and owner of one of the most iconic brand portfolios in the world. We engage consumers and fans through our franchise brands, including Barbie, Hot Wheels, Fisher-Price, American Girl, Thomas &amp;amp; Friends, UNO, Masters of the Universe, Matchbox, Monster High, MEGA and Polly Pocket, as well as other popular properties that we own or license in partnership with global entertainment companies. Our offerings include toys, content, consumer products, digital and live experiences.&amp;#xa0;Our products are sold in collaboration with the world&#x2019;s leading retail and ecommerce companies. Since its founding in 1945, Mattel is proud to be a trusted partner in empowering generations to explore the wonder of childhood and reach their full potential.&lt;/p&gt;&lt;p&gt;Mattel&#x2019;s award-winning workplace culture has been recognized by Forbes, Fast Company, Newsweek, Great Place to Work, TIME, and more.&lt;/p&gt;&lt;p&gt;Visit us at&amp;#xa0;&lt;a href=&quot;https://jobs.mattel.com/&quot; rel=&quot;noopener noreferrer&quot;&gt;https://jobs.mattel.com/&lt;/a&gt;&amp;#xa0;and&amp;#xa0;&lt;a href=&quot;http://www.instagram.com/MattelCareers/&quot; rel=&quot;noopener noreferrer&quot;&gt;www.instagram.com/MattelCareers&lt;/a&gt;.&lt;br&gt;&#xA;&lt;br&gt;&#xA;Mattel is an Equal Opportunity Employer where we want you to bring your authentic self to work every day. We welcome all job seekers, and all applicants will receive consideration for employment.&lt;/p&gt;&lt;p&gt;Videos to watch:&lt;br&gt;&#xA;&lt;a href=&quot;https://youtu.be/gWyvtJNrMno&quot; rel=&quot;noopener noreferrer&quot;&gt;The Culture at Mattel&lt;/a&gt;&lt;br&gt;&#xA;&lt;a href=&quot;https://corporate.mattel.com/philanthropy&quot; rel=&quot;noopener noreferrer&quot;&gt;Corporate Philanthropy&lt;/a&gt;&lt;/p&gt;&quot;,&quot;CustomFacetTerm&quot;:&quot;campaign&quot;}}]">
+		<meta name="site-url-language-code" content="EN">
+		<meta name="site-url-modified-language-code" content="en">
+		<meta name="tb-page-type" content="job">
+		<meta name="search-tracking-info-searchid">
+			<meta name="search-analytics-currentJobId" content="103504738832">
+			<meta name="search-job-apply-url" content="https://jobs.smartrecruiters.com/MattelInc/744000162458539-software-engineer-retail-pos-payments-operations?oga=true">
+			<meta name="search-job-mobile-apply-url" content="">
+			<meta name="search-job-feed-id" content="-91304955">
+			<meta name="job-category-ids" content="61651">
+			<meta name="job-location-ids" content="1269750-1254788-1269844-1269843">
+			<meta name="job-ats-req-id" content="R237633">
+			<meta name="job-tbcn-job-title" content="Software Engineer - Retail, POS &amp; Payments Operations">
+
+
+
+
+
+
+
+
+	<meta name="site-gtm-id" content="NVH5CSJ">
+			<meta name="gtm_tenantid" content="2015" data-gtm-prop="TenantID">
+			<meta name="gtm_companysiteid" content="55251" data-gtm-prop="CompanySiteID">
+			<meta name="gtm_companydomainid" content="1794" data-gtm-prop="CompanyDomainID">
+			<meta name="gtm_jobid" content="103504738832" data-gtm-prop="JobID">
+			<meta name="gtm_reqid" content="R237633" data-gtm-prop="ReqID">
+			<meta name="gtm_orgid" content="2015" data-gtm-prop="OrgID">
+			<meta name="gtm_tbcn_division" content="2015,MattelInc" data-gtm-prop="tbcn-division">
+			<meta name="gtm_tbcn_jobcategory" content="Engineering" data-gtm-prop="tbcn-jobcategory">
+			<meta name="gtm_tbcn_location" content="Hyderabad~Telangana~India" data-gtm-prop="tbcn-location">
+			<meta name="gtm_tbcn_jobtitle" content="Software Engineer - Retail, POS &amp; Payments Operations" data-gtm-prop="tbcn-jobtitle">
+			<meta name="gtm_pagetype" content="JobDetails" data-gtm-prop="pagetype">
+			<meta name="gtm_subpagetype" content="Basic JD" data-gtm-prop="subpagetype">
+			<meta name="gtm_firstindex" content="11/19/2026" data-gtm-prop="firstIndex">
+			<meta name="gtm_pillar_type" content="" data-gtm-prop="pillar_type">
+			<meta name="gtm_pillar_topic" content="" data-gtm-prop="pillar_topic">
+			<meta name="gtm_pillar_channel" content="" data-gtm-prop="pillar_channel">
+<script src="//tbcdn.talentbrew.com/js/client/headgtm.js" ></script>
+
+	
+
+
+
+
+</head>
+
+	
+    <body id="job" data-site-geolocation="true" data-location-geoType="none" data-geolocation-url="/en/search-jobs/GetSearchRequestGeoLocation">
+    
+    
+	
+
+
+
+<script src="//tbcdn.talentbrew.com/js/client/xvalid.js"></script>
+
+	<div id="page">
+	<a id="skip-nav" class="access-link" href="#content">Skip to main content</a>
+    
+    
+    <header>
+        <div id="tb-header">
+            				
+
+
+
+
+
+
+<div class="lang-picker" data-jobs-being-filtered="false" data-default-language="en" data-nudge="">
+        <button class="lang-picker__button" aria-expanded="false" aria-label="English">
+            <span class="lang-picker__translated" data-lang="en" aria-hidden="true">English</span>
+        </button>
+    <div class="lang-picker__list-wrapper">
+        <div class="lang-picker__list">
+                <div class="lang-picker__filter-form">      
+                    <label for="lang-picker__filter-form--field">Filter Languages</label>
+                    <input type="text" id="lang-picker__filter-form--field" data-future-placeholder="Type language here">        
+                </div>
+            <ul class="lang-picker__languages">
+    <li class="lang-picker__item current-active">
+        <a href="/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832" data-custom-event="true" data-custom-category="Language Picker" data-custom-label="English" data-lang="en">
+            <span lang="en" class="lang-picker__native">English</span>
+            <span class="lang-picker__translated" data-lang="en">English</span>
+        </a>
+    </li>
+    <li class="lang-picker__item ">
+        <a href="/fr-ca/emploi/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832" data-custom-event="true" data-custom-category="Language Picker" data-custom-label="Français" data-lang="fr-ca">
+            <span lang="fr-ca" class="lang-picker__native">Français</span>
+            <span class="lang-picker__translated" data-lang="en">French</span>
+        </a>
+    </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+
+  
+        </div>
+        <div id="client-header">
+             <builder-component rev="unc8mpy061" api-key="REDACTED" options="{&quot;locale&quot;:&quot;Default&quot;}" name="symbol" entry="ae1d49e13da549b0aca7a1936238ab03">
+
+<!-- ***** Generated by Builder.io on Fri, 20 Nov 2026 15:33:37 GMT ***** -->
+
+<style type="text/css" class="builder-styles builder-api-styles">/* * Custom CSS styles * * Global by default, but use `.builder-component-ae1d49e13da549b0aca7a1936238ab03` to scope to just this content, e.g. * * .builder-component-ae1d49e13da549b0aca7a1936238ab03 .foo { * color: 'red' * } */ /*start:h47494*/.css-h47494{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;}/*end:h47494*/ /*start:eb7wpp*/.css-eb7wpp.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;}/*end:eb7wpp*/ /* * Custom CSS styles * * Global by default, but use `.builder-component-d640d05459d04390ac030bb600ad48b6` to scope to just this content, e.g. * * .builder-component-d640d05459d04390ac030bb600ad48b6 .foo { * color: 'red' * } */ @media only screen and (max-width: 640px){ #consent_blackbar{ position: absolute !important; top: 0; z-index: 66666; } } /*start:y1iphv*/.css-y1iphv.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;width:100vw;margin-left:calc(50% - 50vw);background-color:rgba(255,255,255,1);margin-bottom:auto;z-index:99999;border-bottom-color:rgba(220,220,220,1);border-bottom-style:solid;border-bottom-width:1px;font-family:var(--font-family-work-sans);font-weight:500;}@media only screen and (max-width:991px){.css-y1iphv.builder-block{display:none;}}@media only screen and (max-width:640px){.css-y1iphv.builder-block{display:none;z-index:10;}}/*end:y1iphv*/ /*start:c7v8zh*/.css-c7v8zh{width:100%;-webkit-align-self:stretch;-ms-flex-item-align:stretch;align-self:stretch;-webkit-box-flex:1;-webkit-flex-grow:1;-ms-flex-positive:1;flex-grow:1;box-sizing:border-box;max-width:1200px;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;margin-left:auto;margin-right:auto;}/*end:c7v8zh*/ /*start:1f16gi5*/.css-1f16gi5.builder-block{position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-text-decoration:none;text-decoration:none;max-width:100vw;-webkit-box-pack:justify;-webkit-justify-content:space-between;-ms-flex-pack:justify;justify-content:space-between;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;padding-left:0px;padding-right:0px;height:87px;margin-left:20px;margin-right:20px;z-index:999;}@media only screen and (max-width:991px){.css-1f16gi5.builder-block{width:100%;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;}}@media only screen and (max-width:640px){.css-1f16gi5.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;}}/*end:1f16gi5*/ /*start:ns3xm8*/.css-ns3xm8.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;position:relative;text-align:center;line-height:normal;height:70px;min-width:20px;overflow:hidden;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;width:70px;-webkit-align-self:center;-ms-flex-item-align:center;align-self:center;z-index:99;margin-right:auto;margin-top:0px;pointer-events:auto;cursor:pointer;}@media only screen and (max-width:640px){.css-ns3xm8.builder-block{width:43px;height:43px;}}/*end:ns3xm8*/ /*start:1f3l9i5*/.css-1f3l9i5{width:100%;padding-top:99.9%;pointer-events:none;font-size:0;}/*end:1f3l9i5*/ /*start:eagwm2*/.css-eagwm2.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-bottom:auto;margin-top:auto;-webkit-box-pack:start;-webkit-justify-content:flex-start;-ms-flex-pack:start;justify-content:flex-start;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:auto;}/*end:eagwm2*/ /*start:1xmzj5y*/.css-1xmzj5y.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;padding-top:0px;margin-right:19px;padding-bottom:0;}/*end:1xmzj5y*/ .builder-heading-1{font-size:2em;margin:.67em 0}.builder-heading-2{font-size:1.5em;margin:.75em 0}.builder-heading-3{font-size:1.17em;margin:.83em 0}.builder-heading-4,.builder-paragraph{margin:1.12em 0}.builder-heading-5{font-size:.83em;margin:1.5em 0}.builder-heading-6{font-size:.75em;margin:1.67em 0}.builder-heading-1,.builder-heading-2,.builder-heading-3,.builder-heading-4,.builder-heading-5,.builder-heading-6{font-weight:bolder} /*start:3pdfyy*/.css-3pdfyy.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-right:auto;margin-top:0px;margin-bottom:0;margin-left:0;-webkit-box-pack:start;-webkit-justify-content:flex-start;-ms-flex-pack:start;justify-content:flex-start;height:85px;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;}/*end:3pdfyy*/ /*start:zu4b3w*/.css-zu4b3w.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;margin-top:0;margin-bottom:0px;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;}/*end:zu4b3w*/ /*start:sagjay*/.css-sagjay{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-sagjay.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;line-height:16px;height:auto;text-align:center;margin-bottom:0;font-size:18px;font-weight:600;cursor:pointer;color:rgba(51,51,51,1);pointer-events:auto;-webkit-text-decoration:none;text-decoration:none;}/*end:sagjay*/ /*start:1qggkls*/.css-1qggkls{outline:none;}.css-1qggkls p:first-of-type,.css-1qggkls .builder-paragraph:first-of-type{margin:0;}.css-1qggkls > p,.css-1qggkls .builder-paragraph{color:inherit;line-height:inherit;-webkit-letter-spacing:inherit;-moz-letter-spacing:inherit;-ms-letter-spacing:inherit;letter-spacing:inherit;font-weight:inherit;font-size:inherit;text-align:inherit;font-family:inherit;}/*end:1qggkls*/ /*start:1v45phn*/.css-1v45phn.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;min-height:none;min-width:none;overflow:hidden;max-width:18px;margin-left:5px;margin-bottom:0px;width:14px;margin-right:0px;height:14px;}/*end:1v45phn*/ /*start:1y3tlzo*/.css-1y3tlzo{width:100%;padding-top:160%;pointer-events:none;font-size:0;}/*end:1y3tlzo*/ /*start:1shlo04*/.css-1shlo04{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-1shlo04.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;line-height:16px;text-align:center;margin-bottom:0px;font-size:18px;font-weight:600;cursor:pointer;color:rgba(51,51,51,1);margin-left:19px;margin-right:19px;pointer-events:auto;-webkit-text-decoration:none;text-decoration:none;}/*end:1shlo04*/ /*start:1hhyvd3*/.css-1hhyvd3.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;padding-top:0px;margin-right:19px;margin-left:19px;}/*end:1hhyvd3*/ /*start:1p6j85k*/.css-1p6j85k{-webkit-transition:all 0.5s cubic-bezier(.37,.01,0,.98);transition:all 0.5s cubic-bezier(.37,.01,0,.98);}.css-1p6j85k.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-right:auto;height:85px;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;margin-top:0;margin-bottom:0;margin-left:0;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;}/*end:1p6j85k*/ /*start:112pxiz*/.css-112pxiz.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;margin-top:0px;margin-bottom:0px;}/*end:112pxiz*/ /*start:euf303*/.css-euf303{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-euf303.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0;line-height:16px;text-align:center;margin-bottom:0;font-size:18px;font-weight:600;cursor:pointer;color:rgba(51,51,51,1);margin-left:0;margin-right:0px;pointer-events:auto;-webkit-text-decoration:none;text-decoration:none;}/*end:euf303*/ /*start:1yyob73*/.css-1yyob73.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;padding-top:0px;margin-right:19px;margin-left:19px;}/*end:1yyob73*/ /*start:zabiz6*/.css-zabiz6.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-right:auto;height:85px;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;margin-top:auto;margin-bottom:auto;margin-left:0;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;}/*end:zabiz6*/ /*start:uftkha*/.css-uftkha.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;margin-top:0px;margin-bottom:0;}/*end:uftkha*/ /*start:3swriw*/.css-3swriw{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-3swriw.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;line-height:16px;height:auto;text-align:center;margin-bottom:0px;font-size:18px;font-weight:600;font-family:var(--font-family-work-sans);cursor:pointer;color:rgba(51,51,51,1);margin-left:0;margin-right:0;pointer-events:auto;-webkit-text-decoration:none;text-decoration:none;}/*end:3swriw*/ /*start:1pvske4*/.css-1pvske4.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-right:auto;height:85px;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;margin-top:auto;margin-bottom:auto;margin-left:0px;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;}/*end:1pvske4*/ /*start:4zr1oc*/.css-4zr1oc.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;}/*end:4zr1oc*/ /*start:1v5snz7*/.css-1v5snz7.builder-block{pointer-events:auto;position:relative;margin-left:0px;margin-right:0px;margin-bottom:auto;margin-top:0px;box-sizing:border-box;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;height:auto;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;cursor:pointer;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;text-align:center;font-size:1.125rem;line-height:1rem;font-weight:600;color:rgb(39,39,42);-webkit-text-decoration-line:none;text-decoration-line:none;}/*end:1v5snz7*/ /*start:10eqktm*/.css-10eqktm{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-10eqktm.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;line-height:16px;text-align:left;font-size:18px;font-weight:600;-webkit-letter-spacing:0px;-moz-letter-spacing:0px;-ms-letter-spacing:0px;letter-spacing:0px;width:auto;-webkit-align-self:center;-ms-flex-item-align:center;align-self:center;margin-left:19px;padding-top:0px;cursor:pointer;pointer-events:auto;-webkit-text-decoration:none;text-decoration:none;color:rgba(51,51,51,1);margin-right:19px;}/*end:10eqktm*/ /*start:19li5z2*/.css-19li5z2{-webkit-transition:all 0.2s cubic-bezier(.37,.01,0,.98);transition:all 0.2s cubic-bezier(.37,.01,0,.98);}.css-19li5z2.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-top:0px;line-height:16px;height:auto;text-align:center;margin-bottom:auto;font-size:18px;font-weight:600;color:rgba(51,51,51,1);margin-left:0px;margin-right:0px;pointer-events:auto;cursor:pointer;-webkit-text-decoration:none;text-decoration:none;}/*end:19li5z2*/ /*start:11jww6z*/.css-11jww6z.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;width:68px;min-width:68px;height:100%;min-height:1px;margin-top:0;margin-left:0px;}/*end:11jww6z*/ /*start:1hp4btj*/.css-1hp4btj.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;margin-left:20px;}/*end:1hp4btj*/ /*start:1vaktst*/.css-1vaktst.builder-block{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;box-sizing:border-box;min-height:20px;min-width:20px;overflow:hidden;margin-top:-3px;cursor:pointer;height:28px;width:28px;margin-left:20px;}/*end:1vaktst*/ /*start:781yh5*/.css-781yh5{width:100%;padding-top:100%;pointer-events:none;font-size:0;}/*end:781yh5*/ /*start:1n465md*/.css-1n465md.builder-block{height:0;width:0;display:block;opacity:0;overflow:hidden;pointer-events:none;}/*end:1n465md*/</style><div class="builder-component builder-component-ae1d49e13da549b0aca7a1936238ab03" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="ae1d49e13da549b0aca7a1936238ab03" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="ae1d49e13da549b0aca7a1936238ab03" data-builder-variation-id="ae1d49e13da549b0aca7a1936238ab03"><style class="builder-custom-styles"></style><style data-emotion-css="h47494"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="eb7wpp"></style><div class="builder-block builder-6c33cc6be749436c81e2ba7d33118596 builder-has-component css-eb7wpp" builder-id="builder-6c33cc6be749436c81e2ba7d33118596"><div class="builder-custom-code"> <!-- Google Tag Manager --> <!-- End Google Tag Manager --> </div></div><div data-model="symbol" class="builder-block builder-cb66cb2079204c35b0611a15ca7e97a8 builder-has-component css-eb7wpp builder-symbol" builder-id="builder-cb66cb2079204c35b0611a15ca7e97a8"><div class="builder-component builder-component-d640d05459d04390ac030bb600ad48b6" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="d640d05459d04390ac030bb600ad48b6" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="d640d05459d04390ac030bb600ad48b6" data-builder-variation-id="d640d05459d04390ac030bb600ad48b6"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="y1iphv"></style><div class="builder-block builder-93625f355cb64bf986def50a9562371d builder-has-component css-y1iphv" builder-id="builder-93625f355cb64bf986def50a9562371d"><style data-emotion-css="c7v8zh"></style><section class="css-c7v8zh"><style data-emotion-css="1f16gi5"></style><div class="builder-block builder-8873dcc8698244e88e8ded3c9944efe4 css-1f16gi5" builder-id="builder-8873dcc8698244e88e8ded3c9944efe4"><style data-emotion-css="ns3xm8"></style><a href="https://corporate.mattel.com/" class="builder-block builder-55294d332a2943e59b191fea9cb7f61b css-ns3xm8" builder-id="builder-55294d332a2943e59b191fea9cb7f61b"><picture></picture><style data-emotion-css="1f3l9i5"></style><div class="builder-image-sizer css-1f3l9i5"> </div></a><style data-emotion-css="eagwm2"></style><div class="builder-block builder-66ac8c70a1254f5badbfed934a17a479 css-eagwm2" builder-id="builder-66ac8c70a1254f5badbfed934a17a479"><style data-emotion-css="1xmzj5y"></style><div data-model="symbol" class="builder-block builder-a80d19edd2554ff1a6c2e89ec9baafc0 builder-has-component css-1xmzj5y builder-symbol builder-inline-symbol" builder-id="builder-a80d19edd2554ff1a6c2e89ec9baafc0"><div class="builder-component builder-component-51b8605ecd0147829d5f6a7ce2c35b61" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" data-builder-variation-id="51b8605ecd0147829d5f6a7ce2c35b61"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="3pdfyy"></style><div class="builder-block builder-c3e69a9339694415bcd493ef1728757a css-3pdfyy" builder-id="builder-c3e69a9339694415bcd493ef1728757a"><style data-emotion-css="zu4b3w"></style><div class="builder-block builder-b31a89e1ee3148669ad0bd85341dce96 css-zu4b3w" builder-id="builder-b31a89e1ee3148669ad0bd85341dce96"><style data-emotion-css="sagjay"></style><a href="https://corporate.mattel.com/about-us" class="builder-block builder-9109fd009a4f429aaaa1d9e50523fbf2 builder-has-component css-sagjay" builder-id="builder-9109fd009a4f429aaaa1d9e50523fbf2"><style data-emotion-css="1qggkls"></style><span class="builder-text css-1qggkls"><p>About Us</p> </span></a><style data-emotion-css="1v45phn"></style><div class="builder-block builder-020cc05f869249998b8ae0b40700ad12 css-1v45phn" builder-id="builder-020cc05f869249998b8ae0b40700ad12"><picture></picture><style data-emotion-css="1y3tlzo"></style><div class="builder-image-sizer css-1y3tlzo"> </div></div></div></div></div></div></div></div></div><style data-emotion-css="1shlo04"></style><a href="https://corporate.mattel.com/brand-portfolio" class="builder-block builder-3d0328d3d9c14b29909f0c0ffb3a04c1 builder-has-component css-1shlo04" builder-id="builder-3d0328d3d9c14b29909f0c0ffb3a04c1"><span class="builder-text css-1qggkls"><p>Brand Portfolio</p></span></a><style data-emotion-css="1hhyvd3"></style><div data-model="symbol" class="builder-block builder-a619513545e54eaf96ee23a608caaab9 builder-has-component css-1hhyvd3 builder-symbol builder-inline-symbol" builder-id="builder-a619513545e54eaf96ee23a608caaab9"><div class="builder-component builder-component-51b8605ecd0147829d5f6a7ce2c35b61" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" data-builder-variation-id="51b8605ecd0147829d5f6a7ce2c35b61"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="1p6j85k"></style><div class="builder-block builder-976473a4edac4b4991cafb0affaf5aa9 css-1p6j85k" builder-id="builder-976473a4edac4b4991cafb0affaf5aa9"><style data-emotion-css="112pxiz"></style><div class="builder-block builder-35b1c21a3c1b4c86b5085a9475f5499d css-112pxiz" builder-id="builder-35b1c21a3c1b4c86b5085a9475f5499d"><style data-emotion-css="euf303"></style><a href="https://corporate.mattel.com/citizenship" class="builder-block builder-531b65e22f5c4e1a8ac3d2fb0a7d6b7e builder-has-component css-euf303" builder-id="builder-531b65e22f5c4e1a8ac3d2fb0a7d6b7e"><span class="builder-text css-1qggkls"><p>Citizenship<span class="ql-cursor"> </span></p></span></a><div class="builder-block builder-40057381fa17487392d5f1d58369087d css-1v45phn" builder-id="builder-40057381fa17487392d5f1d58369087d"><picture></picture><div class="builder-image-sizer css-1y3tlzo"> </div></div></div></div></div></div></div></div></div><style data-emotion-css="1yyob73"></style><div data-model="symbol" class="builder-block builder-7afe594d5717469cab487cc119ef40c6 builder-has-component css-1yyob73 builder-symbol builder-inline-symbol" builder-id="builder-7afe594d5717469cab487cc119ef40c6"><div class="builder-component builder-component-51b8605ecd0147829d5f6a7ce2c35b61" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" data-builder-variation-id="51b8605ecd0147829d5f6a7ce2c35b61"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="zabiz6"></style><div class="builder-block builder-985a99cf501c4708a6868b5bab595b0a css-zabiz6" builder-id="builder-985a99cf501c4708a6868b5bab595b0a"><style data-emotion-css="uftkha"></style><div class="builder-block builder-2996fbcea0df405baef5fde0f1ec9961 css-uftkha" builder-id="builder-2996fbcea0df405baef5fde0f1ec9961"><style data-emotion-css="3swriw"></style><a href="https://corporate.mattel.com/careers" class="builder-block builder-ce3f4a08381f4092a54dc8150257a627 builder-has-component css-3swriw" builder-id="builder-ce3f4a08381f4092a54dc8150257a627"><span class="builder-text css-1qggkls"><p>Careers</p></span></a><div class="builder-block builder-90d7d11bedb6402f8259f298f5fc6d90 css-1v45phn" builder-id="builder-90d7d11bedb6402f8259f298f5fc6d90"><picture></picture><div class="builder-image-sizer css-1y3tlzo"> </div></div></div></div></div></div></div></div></div><div data-model="symbol" class="builder-block builder-266d60a18f48412c838bee668ad7b143 builder-has-component css-1yyob73 builder-symbol builder-inline-symbol" builder-id="builder-266d60a18f48412c838bee668ad7b143"><div class="builder-component builder-component-51b8605ecd0147829d5f6a7ce2c35b61" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" data-builder-variation-id="51b8605ecd0147829d5f6a7ce2c35b61"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="1pvske4"></style><div class="builder-block builder-81a3770355a14ea0a6a80ac6272c4d03 css-1pvske4" builder-id="builder-81a3770355a14ea0a6a80ac6272c4d03"><style data-emotion-css="4zr1oc"></style><div class="builder-block builder-33b2483d808b4160b5f1d895d07dd0fc css-4zr1oc" builder-id="builder-33b2483d808b4160b5f1d895d07dd0fc"><style data-emotion-css="1v5snz7"></style><a href="https://investors.mattel.com/overview/default.aspx" class="builder-block builder-91b9f8752f544d29b645f98c0e1f938e builder-has-component css-1v5snz7" builder-id="builder-91b9f8752f544d29b645f98c0e1f938e"><span class="builder-text css-1qggkls"><p>Investors</p></span></a></div></div></div></div></div></div></div><style data-emotion-css="10eqktm"></style><a href="https://corporate.mattel.com/news" class="builder-block builder-c705095743694c71baa994a3e50c1c2f builder-has-component css-10eqktm" builder-id="builder-c705095743694c71baa994a3e50c1c2f"><span class="builder-text css-1qggkls"><p>News</p></span></a><div data-model="symbol" class="builder-block builder-6606e6e62f8c4f70960cb0e79a995302 builder-has-component css-1yyob73 builder-symbol builder-inline-symbol" builder-id="builder-6606e6e62f8c4f70960cb0e79a995302"><div class="builder-component builder-component-51b8605ecd0147829d5f6a7ce2c35b61" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="51b8605ecd0147829d5f6a7ce2c35b61" data-builder-variation-id="51b8605ecd0147829d5f6a7ce2c35b61"><style class="builder-custom-styles"></style><div class="builder-blocks css-h47494" builder-type="blocks"><div class="builder-block builder-3b30e908b33a4f7da126dbf08952e594 css-zabiz6" builder-id="builder-3b30e908b33a4f7da126dbf08952e594"><div class="builder-block builder-2dc9df92b2e74acb8a00741dddfd5b82 css-4zr1oc" builder-id="builder-2dc9df92b2e74acb8a00741dddfd5b82"><style data-emotion-css="19li5z2"></style><a href="https://shop.mattel.com/" target="_blank" class="builder-block builder-00757cd47e8b4a1ca9725e80112b6370 builder-has-component css-19li5z2" builder-id="builder-00757cd47e8b4a1ca9725e80112b6370"><span class="builder-text css-1qggkls"><p>Shop</p></span></a><div class="builder-block builder-8c3131050f474f1db61460a81f1ab362 css-1v45phn" builder-id="builder-8c3131050f474f1db61460a81f1ab362"><picture></picture><div class="builder-image-sizer css-1y3tlzo"> </div></div></div></div></div></div></div></div></div><style data-emotion-css="11jww6z"></style><div class="builder-block builder-8c3ed0704e2940138bfe97e5263b69e9 css-11jww6z" builder-id="builder-8c3ed0704e2940138bfe97e5263b69e9"><style data-emotion-css="1hp4btj"></style><div class="builder-block builder-81e0c2d9bd2d44bfa86b57edc4484f38 css-1hp4btj" builder-id="builder-81e0c2d9bd2d44bfa86b57edc4484f38"><style data-emotion-css="1vaktst"></style><div class="builder-block builder-3afd84ff5ee94122aaa7ce41a3040953 css-1vaktst" builder-id="builder-3afd84ff5ee94122aaa7ce41a3040953"><picture></picture><style data-emotion-css="781yh5"></style><div class="builder-image-sizer css-781yh5"> </div></div></div></div></div></div></section></div><style data-emotion-css="1n465md"></style><img src="https://cdn.builder.io/api/v1/pixel?apiKey=REDACTED" aria-hidden="true" alt="" width="0" height="0" class="builder-block builder-pixel-wu9hpsrusb css-1n465md" builder-id="builder-pixel-wu9hpsrusb"/></div></div></div></div></div><img src="https://cdn.builder.io/api/v1/pixel?apiKey=REDACTED" aria-hidden="true" alt="" width="0" height="0" class="builder-block builder-pixel-52l7irsptjl css-1n465md" builder-id="builder-pixel-52l7irsptjl"/></div></div></div></div></builder-component>
+<script async src="https://cdn.builder.io/js/webcomponents@2.0.1" integrity="sha384-4kv8UvE8cZpCY5WWDnozOBeWab+HcwN7f6nPCeB5kEAZi3yQWy3GMmPmYSvvxH5N" crossorigin="anonymous"></script> 
+        </div>
+    </header>
+    
+	<main id="content">
+        				
+<div class="search-wrap">
+    
+
+<div class="search-wrap-inner">
+    <div class="form-head">
+        <h2>Search Jobs</h2>
+    </div>
+    <form id="search-form-3d5c66b211" class="search-form" data-handle="expandable-toggle" data-expandable="false" action="/en/search-jobs" data-selector-name="searchform" data-filtered-categories="" data-location-geoType="none" data-geolocation-url="/en/search-jobs/GetSearchRequestGeoLocation" data-module-name="Search Form" data-limited-facets="False" data-default-radius="35" data-location-cookie-lifespan="0" data-use-location-pin="true" data-auto-complete-module-name="Autocomplete" data-auto-complete-ajax-url="/en/module/GetAutoCompleteKeyword" data-enable-empty-auto-complete="False" data-save-search-query="true">
+	<a href="#search-form-fields" class="search-toggle expandable-toggle">Search</a>
+	<div class="search-form-fields">
+        <p>
+		    <label for="search-keyword-3d5c66b211">Keyword</label>
+		    <input type="search" id="search-keyword-3d5c66b211" class="search-keyword" placeholder="e.g., retail, technology" autocomplete="off" required aria-required="true" name="k" value="" maxlength="150"/>
+        </p>
+        <p>
+            <label for="search-location-3d5c66b211">Location</label>
+		    <input type="text" id="search-location-3d5c66b211" class="search-location" placeholder="City, state or country" autocomplete="off" name="l" value="" maxlength="150" data-lat="" data-lon="" data-kt="" data-lt="" data-lp="" data-ajax-url="/en/search-jobs/locations?term=" data-country-codes="" data-display-typeahead="true" data-error-message="Please try again. Choose a location from the suggestions or clear the field to submit your search.."/>
+                <input type="button" id="search-location-pin-3d5c66b211" class="location-pin" value="Use Location" aria-hidden="true"/>
+		</p>
+        <p>
+		    <label for="search-radius-3d5c66b211">Radius</label>
+	        <select class="search-radius" id="search-radius-3d5c66b211" name="r"><option value=''>Radius</option>
+<option value='5'>5 miles</option>
+<option value='15'>15 miles</option>
+<option value='25'>25 miles</option>
+<option value='35'>35 miles</option>
+<option value='50'>50 miles</option>
+</select>
+		</p>
+        <input id="search-org-ids-3d5c66b211" name="orgIds" type="hidden" value="2015" />
+        <button id="search-submit-3d5c66b211">Search</button>
+		<p class="search-location-error" aria-hidden="true"></p>
+	    </div>
+    </form>
+</div>
+
+    <div class="counter-candidates-wrap">
+        <div class="counter-candidates-elements">
+            <div class="col-1">
+                
+
+    <div class="recently-viewed-job-list saved-jobs-count level1" data-recently-viewed-jobs="false" data-company-site-id="55251" data-ajax-url="//jobs.mattel.com/en/module/postmodule" data-module-name="Search Form - Saved Jobs Link" data-module-type="RecentlyViewedJobList" data-selector-name="recentlyviewedjoblist" data-content-type="UserSelected">
+        <a class="form-internal-link saved-link" href="/en/saved-jobs"><span>0</span>Saved Jobs</a>
+    </div>
+
+
+
+<a class="form-internal-link" href="/en/recently-viewed-jobs">Recently Viewed Jobs</a>    
+ 
+            </div>
+            <div class="col-2">
+                
+
+<a href="https://join.smartrecruiters.com/MattelInc/7ba8af16-f677-49d8-8d6c-5790da28d7d9-mattelconnect" class="form-ext-link">Join Our Talent Community</a>
+<a href="/en/talent-community" class="sign-up-link form-internal-link">Sign Up for Job Alerts</a>
+      
+            </div>
+        </div>
+    </div>
+</div>
+
+		
+
+<div class="content-container link-go-back">
+    <a href="/search-jobs">Back</a>
+</div>
+<div class="banner no-text"></div>
+<div class="jd-text-panel master-container">
+    <p class="overview-jd desktop-view">We&#x27;re looking for people who are up for the challenge of honoring a eighty year legacy by making their own mark in new frontiers. If being part of a remarkable transformation energizes you, you&#x27;re in the right place. We need pioneers, inventors, designers and entrepreneurs of all kinds.</p>
+    				
+
+
+
+
+
+
+
+
+
+
+
+    <section class="job-description" data-selector-name="jobdetails" data-org-id="2015" data-job-id="103504738832" data-save-jobs="true">
+        <div class="heading-block">
+            <h1 class="job-title-heading">Software Engineer - Retail, POS &amp; Payments Operations</h1> 
+            <h2 class="job-location-heading">Hyderabad, Telangana</h2>
+        </div>
+        
+          <div class="job-btn-container mobile-view">  
+                <div class="mob-row-1">
+                    <a class="button job-apply top" data-job-id="103504738832" data-job-organization-id="2015" data-selector-name="job-apply-link" data-page-type="Job" data-page-Name="Job Details" data-override-candidate-card="False" data-delay-url="False" data-apply-url="https://jobs.smartrecruiters.com/MattelInc/744000162458539-software-engineer-retail-pos-payments-operations?oga=true" href="https://jobs.smartrecruiters.com/MattelInc/744000162458539-software-engineer-retail-pos-payments-operations?oga=true" rel="nofollow" data-apply-mobile="true">Apply now</a>
+                </div>
+            
+            <div class="mob-row-2">
+<a class="button job-apply job-apply-later top" data-job-id="103504738832" href="mailto:?subject=Software%20Engineer%20-%20Retail%2c%20POS%20%26%20Payments%20Operations%20at%20Mattel&body=Software%20Engineer%20-%20Retail%2c%20POS%20%26%20Payments%20Operations%20-%20Hyderabad%2c%20Telangana%0D%0Ahttp%3a%2f%2fjobs.mattel.com%2fjob%2fhyderabad%2fsoftware-engineer-retail-pos-and-payments-operations%2f2015%2f103504738832" data-apply-later="true" data-apply-later-mobile="false" data-selector-name="job-apply-later-link" apply-type="apply-later" rel="nofollow">Apply later</a>                    <button type="button" aria-pressed="false" class="js-save-job-btn" data-job-id="103504738832" data-org-id="2015">Save job</button>
+            </div>
+        </div>
+        
+        <div class="job-btn-container desktop-view">  
+<a class="button job-apply top" data-job-id="103504738832" data-job-organization-id="2015" data-selector-name="job-apply-link" data-page-type="Job" data-page-Name="Job Details" data-override-candidate-card="False" data-delay-url="False" data-apply-url="https://jobs.smartrecruiters.com/MattelInc/744000162458539-software-engineer-retail-pos-payments-operations?oga=true" href="https://jobs.smartrecruiters.com/MattelInc/744000162458539-software-engineer-retail-pos-payments-operations?oga=true" rel="nofollow" data-apply-mobile="true">Apply now</a><a class="button job-apply job-apply-later top" data-job-id="103504738832" href="mailto:?subject=Software%20Engineer%20-%20Retail%2c%20POS%20%26%20Payments%20Operations%20at%20Mattel&body=Software%20Engineer%20-%20Retail%2c%20POS%20%26%20Payments%20Operations%20-%20Hyderabad%2c%20Telangana%0D%0Ahttp%3a%2f%2fjobs.mattel.com%2fjob%2fhyderabad%2fsoftware-engineer-retail-pos-and-payments-operations%2f2015%2f103504738832" data-apply-later="true" data-apply-later-mobile="false" data-selector-name="job-apply-later-link" apply-type="apply-later" rel="nofollow">Apply later</a>                <button type="button" aria-pressed="false" class="js-save-job-btn" data-job-id="103504738832" data-org-id="2015">Save job</button>
+        </div>
+        <p class="blocker-warning">Please turn off any pop up blockers before clicking apply now</p>
+       
+       <div class="description-box">
+            <div class="description-facets">
+                <span class="job-id job-info"><span>Posting Title</span> Software Engineer - Retail, POS &amp; Payments Operations</span>
+            
+ <span class="job-id job-info"><span>Requisition Number</span> R237633</span>                 
+                
+                <span class="job-id job-info"><span>Location</span> Hyderabad, Telangana</span>
+                
+                
+                <span class="job-info"><span>Job Category</span> Engineering</span>
+                
+        
+            </div>
+            
+            <div class="ats-description"><p><strong>CREATIVITY IS OUR SUPERPOWER.</strong> It’s our heritage and it’s also our future. Because we don’t just make toys. We create innovative products and experiences that inspire fans, entertain audiences and develop children through play. Mattel is at its best when every member of our team feels respected, included, and heard—when everyone can show up as themselves and do their best work every day. We value and share an infinite range of ideas and voices that evolve and broaden our perspectives with a reach that extends into all our brands, partners, and suppliers.</p><br/><p>Position Summary</p><p>We are looking for a <strong>Software Engineer – Retail, POS & Payments Operations</strong> to provide hands-on production support for business-critical retail, Point-of-Sale (POS), payment, hospitality, and digital commerce platforms.</p><p>The role will primarily support <strong>Retail applications, Salesforce POS, Adyen Payments, InfoGenesis, BentoBox</strong>, and associated integrations and business workflows.</p><p>The engineer will be responsible for ensuring platform stability, monitoring production transactions and integrations, resolving incidents, supporting production deployments, managing service requests, coordinating with vendors, and continuously improving retail production operations.</p><p>Key Responsibilities</p><ul><li>Provide L2 production support for <strong>retail applications, Salesforce POS, Adyen Payments, InfoGenesis, BentoBox</strong>, and associated systems.</li><li>Monitor production health, transactions, integrations, scheduled processes, and critical retail workflows.</li><li>Support Salesforce POS operational processes and troubleshoot POS-related application and integration issues.</li><li>Monitor and troubleshoot <strong>Adyen payment transactions</strong> and associated payment integrations.</li><li>Investigate payment authorization, capture, refund, settlement, reconciliation, and transaction-processing issues as applicable to supported workflows.</li><li>Support <strong>InfoGenesis</strong> production operations and troubleshoot POS, transaction, configuration, and integration issues.</li><li>Support <strong>BentoBox</strong> and associated digital/customer-facing retail or hospitality workflows.</li><li>Troubleshoot application, API, integration, data, transaction, and connectivity-related issues.</li><li>Perform log analysis, impact assessment, technical triage, and issue escalation.</li><li>Manage incidents through resolution in accordance with defined SLA requirements.</li><li>Participate in major incident calls and coordinate with internal technical teams and external vendors.</li><li>Participate in Problem Management and RCA for recurring and critical incidents.</li><li>Execute approved production data/configuration corrections where required.</li><li>Manage operational service requests and access requirements.</li><li>Support production changes and biweekly sprint deployments.</li><li>Validate deployment prerequisites, implementation plans, rollback plans, and required approvals.</li><li>Perform production smoke testing and post-deployment validation.</li><li>Coordinate with external vendors for product defects, service degradation, and platform-related issues.</li><li>Track vendor cases and escalations through resolution.</li><li>Support periodic user access reviews and internal audit activities.</li><li>Maintain SOPs, production runbooks, troubleshooting guides, escalation matrices, and support documentation.</li><li>Participate in KT sessions and production-readiness activities for new functionality and platforms.</li><li>Support critical retail events and high-volume business periods as required.</li><li>Identify opportunities to automate health checks, transaction validation, monitoring, and operational processes.</li><li>Participate in rotational weekday shifts and weekend/on-call production support.</li></ul><br/><p>Required Skills & Qualifications</p><ul><li>Bachelor’s degree in Computer Science, Information Technology, Information Systems, or related discipline, or equivalent experience.</li><li>4–6 years of production support/application operations experience.</li><li>Experience supporting <strong>retail, POS, payment, eCommerce, or hospitality technology platforms</strong>.</li><li>Experience with or strong knowledge of retail/POS transaction workflows.</li><li>Experience troubleshooting APIs, integrations, transaction failures, and application logs.</li><li>Understanding of payment-processing workflows.</li><li>Experience with Incident, Problem, Change, and Service Request Management.</li><li>Experience with production deployments and release validation.</li><li>Familiarity with ServiceNow, Jira, Confluence, GitLab/GitHub, and CI/CD processes.</li><li>Strong analytical, troubleshooting, and stakeholder communication skills.</li></ul><p>Preferred Platform Skills</p><p>Experience with one or more of the following is highly desirable:</p><ul><li><strong>Salesforce POS</strong></li><li><strong>Adyen Payments</strong></li><li><strong>InfoGenesis</strong></li><li><strong>BentoBox</strong></li><li>Retail/POS platforms</li><li>Payment gateways/processors</li><li>REST APIs and third-party integrations</li></ul><p>Additional Preferred Skills</p><ul><li>Understanding of payment authorization, capture, refund, settlement, and reconciliation processes.</li><li>Experience supporting high-volume retail/POS environments.</li><li>Experience coordinating with SaaS and technology vendors.</li><li>Monitoring and observability experience.</li><li>Basic SQL and scripting/automation knowledge.</li><li>ITIL/ITSM knowledge.</li></ul><p>Key Success Measures</p><ul><li>Retail and POS platform availability</li><li>Payment-processing reliability</li><li>Incident SLA adherence</li><li>Successful production deployments</li><li>Reduction in recurring transaction failures</li><li>Timely vendor issue resolution</li><li>Operational readiness during critical retail events</li><li>Audit and access-management compliance</li><li>Increased automation and proactive monitoring</li></ul><p> </p><p>**Comfortable with rotational shifts (includes night shifts as well)**</p><p> </p><br/><p>Don’t meet every single requirement? At Mattel, we are dedicated to an inclusive workplace and a culture of belonging. If you’re excited about this role but your past experience doesn’t align perfectly with every qualification in the job description, we still encourage you to apply. You may be just the right candidate for this or other roles.<br><br><strong>How We Work:</strong><br>
+We are a purpose driven company aiming to empower generations to explore the wonder of childhood and reach their full potential. We live up to our purpose employing the following behaviors:</p><ul><li><strong>We collaborate:</strong> Being a part of Mattel means being part of one team with shared values and common goals. Every person counts and working closely together always brings better results. Partnership is our process and our collective capabilities is our superpower.</li><li><strong>We innovate:</strong> At Mattel we always aim to find new and better ways to create innovative products and experiences. No matter where you work in the organization, you can always make a difference and have real impact. We welcome new ideas and value new initiatives that challenge conventional thinking.</li><li><strong>We execute:</strong> We are a performance-driven company. We strive for excellence and are focused on pursuing best-in-class outcomes. We believe in accountability and ownership and know that our people are at their best when they are empowered to create and deliver results.</li></ul><p><strong>Our Approach to Flexible Work:</strong><br>
+We embrace a flexible work model designed to empower a culture of growth, optimism, and wellbeing, where every employee can reach their full potential. Combining purposeful in-person collaboration with flexibility, our focus is to optimize performance and drive connection for moments that matter.</p><p><strong>Who We Are:</strong><br>
+Mattel is a leading global toy and family entertainment company and owner of one of the most iconic brand portfolios in the world. We engage consumers and fans through our franchise brands, including Barbie, Hot Wheels, Fisher-Price, American Girl, Thomas & Friends, UNO, Masters of the Universe, Matchbox, Monster High, MEGA and Polly Pocket, as well as other popular properties that we own or license in partnership with global entertainment companies. Our offerings include toys, content, consumer products, digital and live experiences. Our products are sold in collaboration with the world’s leading retail and ecommerce companies. Since its founding in 1945, Mattel is proud to be a trusted partner in empowering generations to explore the wonder of childhood and reach their full potential.</p><p>Mattel’s award-winning workplace culture has been recognized by Forbes, Fast Company, Newsweek, Great Place to Work, TIME, and more.</p><p>Visit us at <a href="https://jobs.mattel.com/" rel="noopener noreferrer">https://jobs.mattel.com/</a> and <a href="http://www.instagram.com/MattelCareers/" rel="noopener noreferrer">www.instagram.com/MattelCareers</a>.<br><br>
+Mattel is an Equal Opportunity Employer where we want you to bring your authentic self to work every day. We welcome all job seekers, and all applicants will receive consideration for employment.</p><p>Videos to watch:<br><a href="https://youtu.be/gWyvtJNrMno" rel="noopener noreferrer">The Culture at Mattel</a><br><a href="https://corporate.mattel.com/philanthropy" rel="noopener noreferrer">Corporate Philanthropy</a></p></div>
+        </div>
+        
+    </section>
+
+
+
+
+				
+
+    <div class="container-social-location">
+        
+
+<form id="social-share" action="/en/subscribe/workwithme" data-error="" data-logged-in="" data-registered="" data-approved-domains="" data-ajax-url="//jobs.mattel.com/en/subscribe/workwithme" data-workwithme="False" data-selector-name="socialshare">
+        <section class="social-share">
+            <div class="row-1">
+                <h3>Share this job</h3>
+                <ul class="social-share-items">
+    	                <li><a class="share facebook" data-job-id="103504738832" data-job-location="1269843" data-job-title="Software Engineer - Retail, POS &amp; Payments Operations" data-share-refer-url="//jobs.mattel.com/subscribe/refer/" data-share-type="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fjobs.mattel.com%2fen%2fjob%2fhyderabad%2fsoftware-engineer-retail-pos-and-payments-operations%2f2015%2f103504738832%3futm_source%3dfacebook.com%26utm_medium%3dsocial_post%26utm_campaign%3dMattel_social" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+    	                <li><a class="share twitter" data-job-id="103504738832" data-job-location="1269843" data-job-title="Software Engineer - Retail, POS &amp; Payments Operations" data-share-refer-url="//jobs.mattel.com/subscribe/refer/" data-share-type="twitter" href="https://x.com/intent/post?text=Software&#x2B;Engineer&#x2B;-&#x2B;Retail%2c&#x2B;POS&#x2B;%26&#x2B;Payments&#x2B;Operations&amp;url=https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832?utm_source=twitter.com%26utm_medium=social_post%26utm_campaign=Mattel_social" rel="noopener noreferrer" target="_blank">X</a></li>
+    	                <li><a class="share linkedin" data-job-id="103504738832" data-job-location="1269843" data-job-title="Software Engineer - Retail, POS &amp; Payments Operations" data-share-refer-url="//jobs.mattel.com/subscribe/refer/" data-share-type="linkedin" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fjobs.mattel.com%2fen%2fjob%2fhyderabad%2fsoftware-engineer-retail-pos-and-payments-operations%2f2015%2f103504738832%3futm_source%3dlinkedin.com%26utm_medium%3dsocial_post%26utm_campaign%3dMattel_social&amp;title=Software&#x2B;Engineer&#x2B;-&#x2B;Retail%2c&#x2B;POS&#x2B;%26&#x2B;Payments&#x2B;Operations" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+    	                <li><a class="share email" data-job-id="103504738832" data-job-location="1269843" data-job-title="Software Engineer - Retail, POS &amp; Payments Operations" data-share-refer-url="//jobs.mattel.com/subscribe/refer/" data-share-type="email" href="mailto:?subject=Software%20Engineer%20-%20Retail%2C%20POS%20%26%20Payments%20Operations&amp;body=https%3a%2f%2fjobs.mattel.com%2fen%2fjob%2fhyderabad%2fsoftware-engineer-retail-pos-and-payments-operations%2f2015%2f103504738832%3futm_source%3demail%26utm_medium%3dsocial_post%26utm_campaign%3dMattel_social">Email</a></li>
+                </ul>                
+            </div>
+
+        </section>
+    </form>
+
+
+    </div>
+
+
+</div>
+						
+
+
+    <section class="eeo-panel">
+        <div class="eeo-panel__inner">
+       <h2>EEO and Accessibility Commitment</h2>
+<p>Mattel is an Equal Opportunity Employer where we want you to bring your authentic self to work every day. We welcome all job seekers including minorities, females, veterans, individuals with disabilities, and those of all sexual orientations and gender identities.<br /><br />Mattel aims to make its Careers website accessible. It is Mattel&rsquo;s Policy to provide reasonable accommodations to people with disabilities as required by law. If you&rsquo;re interested in applying for employment with Mattel, and need assistance with this online system at any point during the application, screening or selection process, or if you believe you do not meet any of the required qualifications of a posted position due to a protected disability and would like to explore the possibility of an accommodation, please contact our Talent Acquisition team at: TalentAcquisition@mattel.com. It is Mattel's Policy to consider all qualified applicants for employment without regard to race, color, religion, national origin, ancestry, social origin, age, marital status, veteran and protected veteran status, disability, sex (including pregnancy, childbirth or related medical conditions), sexual orientation, genetic information, gender, gender identity or expression, or any other basis protected by applicable law.</p>
+        </div>
+    </section>
+
+
+
+
+	</main>
+	
+	<footer>
+        <div id="client-footer">
+            <builder-component rev="bz82fuxi95b" api-key="REDACTED" options="{&quot;locale&quot;:&quot;Default&quot;}" name="symbol" entry="d6722db3f7354dcebd4ad2de0731ef33">
+
+<!-- ***** Generated by Builder.io on Fri, 20 Nov 2026 15:33:38 GMT ***** -->
+
+<style type="text/css" class="builder-styles builder-api-styles">/* * Custom CSS styles * * Global by default, but use `.builder-component-d6722db3f7354dcebd4ad2de0731ef33` to scope to just this content, e.g. * * .builder-component-d6722db3f7354dcebd4ad2de0731ef33 .foo { * color: 'red' * } */ #modernSlavery-mobile a, #modernSlavery a, #section172-mobile a, #section172 a, #teconsent a, #irmlink a, .trustarc a { display: block; font-size: 14px; line-height: 18px; font-weight: 500; font-family: "Work Sans", Arial, sans-serif; margin-bottom: .75rem; color: #333; } /*start:h47494*/.css-h47494{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;}/*end:h47494*/ /*start:1n465md*/.css-1n465md.builder-block{height:0;width:0;display:block;opacity:0;overflow:hidden;pointer-events:none;}/*end:1n465md*/</style><div class="builder-component builder-component-d6722db3f7354dcebd4ad2de0731ef33" data-name="symbol" data-source="Rendered by Builder.io"><div class="builder-content" builder-content-id="d6722db3f7354dcebd4ad2de0731ef33" builder-model="symbol"><div data-builder-component="symbol" data-builder-content-id="d6722db3f7354dcebd4ad2de0731ef33" data-builder-variation-id="d6722db3f7354dcebd4ad2de0731ef33"><style class="builder-custom-styles"></style><style data-emotion-css="h47494"></style><div class="builder-blocks css-h47494" builder-type="blocks"><style data-emotion-css="1n465md"></style><img src="https://cdn.builder.io/api/v1/pixel?apiKey=REDACTED" aria-hidden="true" alt="" width="0" height="0" class="builder-block builder-pixel-4yitvlv46xm css-1n465md" builder-id="builder-pixel-4yitvlv46xm"/></div></div></div></div></builder-component>
+<script async src="https://cdn.builder.io/js/webcomponents@2.0.1" integrity="sha384-4kv8UvE8cZpCY5WWDnozOBeWab+HcwN7f6nPCeB5kEAZi3yQWy3GMmPmYSvvxH5N" crossorigin="anonymous"></script>    
+        </div>
+        <div id="tb-footer">
+            
+        </div>
+	</footer>
+	
+	</div>
+    <script src="//tbcdn.talentbrew.com/bundles/jquery-client.js" ></script>
+	<script src="//tbcdn.talentbrew.com/bundles/tb-corepack.js" ></script>
+    
+  
+    <script src="https://tbcdn.talentbrew.com/company/2015/v2_0/js/slick.min.js"></script>
+
+
+    <script id="radancy-magicbullet" src="https://services.tmpwebeng.com/magicbullet/" data-a11y data-gdpr="true" data-gdpr-policy-url="https://mattelsupport.com/jobapplicantprivacy?utm_source=mattel.com" data-gdpr-client-name="Mattel" data-gdpr-language="en"></script>
+        
+    <script src="//tbcdn.talentbrew.com/company/2015/js/55251-GST.min.js" ></script>
+    <script src="//tbcdn.talentbrew.com/js/client/job-details.js" ></script>
+<script src="//tbcdn.talentbrew.com/js/client/social-share.js" ></script>
+<script src="//tbcdn.talentbrew.com/js/client/recently-viewed-job-list.js" ></script>
+
+    
+    
+	
+
+
+	
+	
+	
+            <script src=https://embed.jochat.ai/u4pfsgv0Q.js defer></script> 
+	
+
+	
+     
+</body>
+</html>

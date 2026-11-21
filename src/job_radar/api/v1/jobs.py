@@ -113,7 +113,7 @@ async def retry_enrichment(
     try:
         result = await detail_extractor.fetch_and_enrich(
             public_apply_url=candidate.public_apply_url,
-            board_name=candidate.company,
+            board_name=board.name,
             title=candidate.title,
             family=family,
             provider_config=provider_config,
@@ -124,7 +124,7 @@ async def retry_enrichment(
     candidate.detail_enrichment_attempts = (candidate.detail_enrichment_attempts or 0) + 1
 
     if (result and not result.error_code and result.description
-            and description_is_valid(result.description, title=candidate.title, board_name=candidate.company)):
+            and description_is_valid(result.description, title=candidate.title, board_name=board.name)):
         candidate.description = result.description[:40000]
         if result.location and result.location.strip() not in ("India", "in", "pageData", ""):
             candidate.location = result.location.strip()[:200]

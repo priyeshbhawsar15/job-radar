@@ -1,0 +1,78 @@
+{
+ "https://careers.tesco.com/en_GB/careers/JobDetail/Domain-Architect/183234": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://careers.tesco.com/en_GB/careers/JobDetail/Technical-Programme-Manager-Cyber/190974": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://jiostar.wd102.myworkdayjobs.com/en-US/JioStar/job/Bengaluru--We-Work/Senior-Software-Development-Engineer_JR11942": {
+  "accepted": false,
+  "error_code": "description_invalid"
+ },
+ "https://job-boards.eu.greenhouse.io/groww/jobs/4528370101": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4740737005": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751768005": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://job-boards.greenhouse.io/sourcegraph91/jobs/4621149004": {
+  "accepted": false,
+  "error_code": "description_invalid"
+ },
+ "https://jobs.apple.com/en-in/details/200692176-0321/cellular-5g-4g-physical-layer-firmware-engineer?team=HRDWR": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://jobs.ashbyhq.com/camunda/89fb70ec-afbe-475b-a5d8-c2268ee4d7fd": {
+  "accepted": false,
+  "error_code": "future_pool"
+ },
+ "https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://talent500.com/jobs/marriott-tech-accelerator/senior-quality-engineer-i-performance-testing-hyderabad-T500-30468/": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://talent500.com/jobs/mcdonaldsindia/manager-data-engineering-hyderabad-T500-30708/": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://talent500.com/jobs/t-mobile/engineersoftware-java-fullstack-hyderabad-T500-30251/": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/STAFF--SOFTWARE-ENGINEER_R-2493947": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://www.amazon.jobs/en/jobs/10605163": {
+  "accepted": true,
+  "error_code": null
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/7679725002/?gh_jid=7679725002": {
+  "accepted": false,
+  "error_code": "description_invalid"
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002": {
+  "accepted": true,
+  "error_code": null
+ }
+}

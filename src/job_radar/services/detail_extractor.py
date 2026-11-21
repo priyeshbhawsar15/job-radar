@@ -91,18 +91,19 @@ _FUTURE_ONLY = re.compile(
 )
 _FUTURE_TITLE = re.compile(r"\b(?:future openings?|future opportunities|talent pool)\b", re.I)
 _ROLE_SECTION = re.compile(
-    r"^(?:about the role|about the job|job (?:description|summary|overview)|"
+    r"^(?:about (?:the )?(?:role|job|position)|job (?:description|summary|overview)|"
     r"role (?:summary|overview)|introduction|(?:core |key |position )?responsibilities(?: and duties)?|"
+    r"(?:the )?roles? (?:and|&) responsibilities|"
     r"duties|key accountabilities|your (?:impact|day-to-day)|"
-    r"what you(?:'|’)ll (?:do|be responsible for)|how you(?:'|’)ll demonstrate|"
-    r"what you will (?:do|accomplish)|"
-    r"the impact you will have|in this role|"
+    r"what you(?:'|’)ll (?:do|own|be responsible for)|how you(?:'|’)ll demonstrate|"
+    r"what you will (?:do|own|accomplish)|"
+    r"the impact you(?: will|(?:'|’)ll) have|in this role|"
     r"responsabilidades|funciones|tareas del puesto|sobre el puesto|"
     r"resumen de posici[oó]n|el impacto que tendr[aá]s|en este puesto)\b\s*:?(?:\s|$)",
     re.IGNORECASE,
 )
 _OTHER_SECTION = re.compile(
-    r"^(?:about (?!the (?:role|job)\b)\S+(?:\s+\S+){0,3}|"
+    r"^(?:about (?!(?:the )?(?:role|job|position|team)\b)\S+(?:\s+\S+){0,3}|"
     r"who are we|what .{1,35} is|benefits?|perks?|what we (?:offer|look for)|"
     r"what you (?:will )?bring|about you|qualifications?|(?:minimum|preferred|basic|required|desired) (?:qualifications?|requirements?)|"
     r"education and experience|location|work (?:model|location|mode)|"
@@ -135,6 +136,14 @@ _DUTY_SUBJECT = re.compile(
     r"as an?\s+.{3,55}?\s+you will|our\s+.{3,55}?\s+(?:will|engage|build|own)|"
     r"tendr[aá]s|comunicar[aá]s|asignar[aá]s|te reunir[aá]s|"
     r"superar[aá]s|utilizar[aá]s|desarrollar[aá]s)\b",
+    re.IGNORECASE,
+)
+# Candidate-directed duty prose outside any heading ("As a manager on X, you will lead…").
+# Requires a second-person subject AND a duty verb; company "our team will" prose
+# does not qualify.
+_CANDIDATE_DUTY = re.compile(
+    r"^(?:in this role,?\s+)?(?:as an?\s+.{3,60}?,?\s+)?you(?:(?:'|’)ll| will)\s+(?:\w+\s+){0,3}?"
+    + _DUTY_ACTION.pattern,
     re.IGNORECASE,
 )
 _BULLET = re.compile(r"^(?:[•*–-]|\d+[.)])\s*")
@@ -309,7 +318,14 @@ def description_is_valid(text: Optional[str], *, title: str = "", board_name: st
         elif len(line) < 90 and _OTHER_SECTION.match(line):
             section = "other"
             continue
-        if section == "other" or len(line.split()) < 4 or _BOILERPLATE_LINE.search(line):
+        if section == "other" or len(line.split()) < 4:
+            continue
+        # A sentence opening "(As a <role>,) you will <duty verb>" is candidate-directed
+        # even inside long prose that incidentally mentions "our company".
+        if section == "unknown" and _CANDIDATE_DUTY.match(line):
+            role_duties += 1
+            continue
+        if _BOILERPLATE_LINE.search(line):
             continue
         # Action words in product narratives are not duties. Require a role section,
         # a candidate-directed sentence, or a run of explicit task bullets before
@@ -324,6 +340,14 @@ def description_is_valid(text: Optional[str], *, title: str = "", board_name: st
     return role_duties > 0 or unheaded_bullets >= 2
 
 
+def mark_list_items(clean_html: str) -> str:
+    """Strip tags, keeping each <li> as a "• " line so list duties stay countable."""
+    marked = re.sub(r'<li\b[^>]*>', '\n• ', clean_html, flags=re.IGNORECASE)
+    plain = re.sub(r'<[^>]+>', '\n', marked)
+    # <li><p>text</p></li> leaves the marker on its own line; rejoin it.
+    return re.sub(r'•[ \t\xa0]*(?:\n[ \t\xa0]*)+(?=\S)', '• ', plain)
+
+
 def clean_html_to_text(raw_html_str: str) -> str:
     if not raw_html_str:
         return ""
@@ -334,7 +358,7 @@ def clean_html_to_text(raw_html_str: str) -> str:
         text,
         flags=re.IGNORECASE,
     )
-    plain = re.sub(r'<[^>]+>', '\n', clean)
+    plain = mark_list_items(clean)
     lines = [l.strip() for l in plain.splitlines() if len(l.strip()) > 8]
     filtered = [
         l for l in lines
@@ -408,7 +432,7 @@ class DetailExtractor:
                 if result.error_code is not None:
                     return result
                 description = normalize_detail_sections(result.description or "", board_name)
-                if not description_is_valid(description, title=title):
+                if not description_is_valid(description, title=title, board_name=board_name):
                     return DetailResult.empty(ERR_DESCRIPTION_INVALID)
                 return DetailResult(**{**result.__dict__, "description": description})
             elif family == "phenom":
@@ -435,7 +459,7 @@ class DetailExtractor:
                 result = await fetch_workday_detail(req, client)
                 if result.error_code is None:
                     description = normalize_detail_sections(result.description or "", board_name)
-                    if not description_is_valid(description, title=title):
+                    if not description_is_valid(description, title=title, board_name=board_name):
                         return DetailResult.empty(ERR_DESCRIPTION_INVALID)
                     return DetailResult(**{**result.__dict__, "description": description})
                 if result.error_code in (ERR_DESCRIPTION_MISSING, ERR_DESCRIPTION_INVALID, ERR_INVALID_DETAIL_URL, ERR_IDENTITY_MISMATCH, ERR_FUTURE_POOL):

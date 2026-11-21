@@ -1,6 +1,7 @@
 """Regressions from the October 11 captured public detail responses."""
 
 import json
+import re
 from pathlib import Path
 
 import httpx
@@ -36,7 +37,9 @@ def test_captured_role_sections_are_valid_without_losing_qualifications(board, f
         from job_radar.services.workday_detail import clean_workday_html
 
         original = clean_workday_html(json.loads(original)["jobPostingInfo"]["jobDescription"])
-    assert not description_is_valid(original)
+    # Since 2026-11-21 "What You'll Own" is a recognised role heading everywhere, so
+    # Supabase no longer needs board scoping; the others still do.
+    assert description_is_valid(original) is (board in {"Supabase"})
     normalized = normalize_detail_sections(original, board)
     assert description_is_valid(normalized)
     assert len(normalized) >= len(original)
@@ -92,7 +95,9 @@ def test_exact_workday_cleaner_and_scoped_boundaries(board, slug, accepted):
 
     payload = json.loads((EVIDENCE / f"{slug}_description_missing.raw").read_text())
     native = clean_workday_html(payload["jobPostingInfo"]["jobDescription"])
-    assert not description_is_valid(native)
+    # Generic since 2026-11-21: Amgen's "Roles and Responsibilities" heading, and
+    # Walmart's "About Team" no longer being treated as company boilerplate.
+    assert description_is_valid(native) is (board in {"Amgen", "Walmart"})
     assert description_is_valid(normalize_detail_sections(native, board)) is accepted
 
 
@@ -226,7 +231,9 @@ def test_other_greenhouse_native_content_with_restrictive_controls(board, slug, 
     payload = json.loads((EVIDENCE / f"{slug}.json").read_text())
     native = clean_html_to_text(payload["content"])
     normalized = normalize_detail_sections(native, board)
-    assert not description_is_valid(native)
+    # Generic since 2026-11-21 (list items keep "• " markers, added role headings and
+    # candidate-directed duty prose). Rejection controls (Twilio, Druva) are unchanged.
+    assert description_is_valid(native) is (board in {"Sourcegraph", "Razorpay", "Gitlab", "Coinbase", "Airbnb"})
     assert description_is_valid(normalized) is accepted
     if accepted:
         assert "Responsibilities" in normalized and "Qualifications" in normalized
@@ -261,10 +268,10 @@ def test_tesco_narrative_duties_and_second_body_title_conflict():
     assert "Qualifications" in good.description
     assert mismatch.error_code == "identity_mismatch"
     assert parse_tesco_detail((EVIDENCE / "tesco_1.html").read_text(), second).error_code == "identity_mismatch"
-    # A long company narrative without the observed role-led duties is insufficient.
-    company_only = (EVIDENCE / "tesco_1.html").read_text().replace(
-        "As a Principal Software Development Engineer, you", "At Tesco Technology, we"
-    )
+    # A long company narrative without any role-holder duty sentence is insufficient.
+    # Remove every sentence whose subject is the candidate/role-holder.
+    page = (EVIDENCE / "tesco_1.html").read_text()
+    company_only = re.sub(r"[^.<>\"]*\b(?:[Yy]ou|[Tt]hey|I)\b[^.<>\"]*\.", "", page)
     assert parse_tesco_detail(company_only, first).error_code == "description_invalid"
 
 

@@ -57,7 +57,8 @@ def clean_html_to_text(html_str: str) -> str:
         text,
         flags=re.IGNORECASE,
     )
-    plain = re.sub(r'<[^>]+>', '\n', clean)
+    from job_radar.services.detail_extractor import mark_list_items
+    plain = mark_list_items(clean)
     lines = [l.strip() for l in plain.splitlines() if len(l.strip()) > 8]
     filtered = [
         l for l in lines
@@ -109,11 +110,17 @@ async def fetch_talent500_detail(req: DetailRequest, client: httpx.AsyncClient) 
         return DetailResult.empty(ERR_DESCRIPTION_MISSING)
 
     title = (data.get("title") or data.get("title_alias_1") or "").strip() or None
-    if req.board_name == "TMUS" and title and re.sub(r"\W+", "", title).casefold() != re.sub(r"\W+", "", req.title).casefold():
+    # Bind the payload to the requested record. Listing titles are often generic job
+    # grades ("Engineer, Software") while the record title is specific, so a title
+    # equality check rejects valid records; the slug/job code is the stable identity.
+    api_slug = data.get("slug")
+    job_code = data.get("job_code")
+    if (not isinstance(api_slug, str) or api_slug != slug
+            or (isinstance(job_code, str) and job_code and not slug.endswith(job_code))):
         return DetailResult.empty(ERR_IDENTITY_MISMATCH)
 
     cleaned_desc = normalize_detail_sections(clean_html_to_text(raw_description), req.board_name)
-    if not description_is_valid(cleaned_desc, title=req.title):
+    if not description_is_valid(cleaned_desc, title=req.title, board_name=req.board_name):
         return DetailResult.empty(ERR_DESCRIPTION_INVALID)
 
     city = data.get("location")

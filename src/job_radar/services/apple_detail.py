@@ -11,7 +11,9 @@ from job_radar.services.detail_contracts import (
     ERR_HTTP_STATUS, ERR_INVALID_DETAIL_URL, ERR_INVALID_PAYLOAD, ERR_RESPONSE_TOO_LARGE,
 )
 
-_DETAIL_PATH = re.compile(r"^/[a-z]{2}(?:-[a-z]{2})?/details/(\d{6,12})/[^/]+/?$", re.I)
+# Apple job numbers are either bare ("200314122") or carry a locale/requisition
+# suffix ("200692176-0321"); hydration `jobNumber` holds the same full value.
+_DETAIL_PATH = re.compile(r"^/[a-z]{2}(?:-[a-z]{2})?/details/(\d{6,12}(?:-\d{3,6})?)/[^/]+/?$", re.I)
 _HYDRATION = re.compile(r'window\.__staticRouterHydrationData\s*=\s*JSON\.parse\(("(?:\\.|[^"\\])*")\)', re.S)
 
 
@@ -45,7 +47,7 @@ def parse_apple_detail(html_text: str, public_url: str) -> DetailResult:
     if not sections:
         return DetailResult.empty(ERR_DESCRIPTION_MISSING)
     description = "\n\n".join(sections)[:40000]
-    if not description_is_valid(description, title=title):
+    if not description_is_valid(description, title=title, board_name="Apple"):
         return DetailResult.empty(ERR_DESCRIPTION_INVALID)
     locations = job.get("locations")
     location = None

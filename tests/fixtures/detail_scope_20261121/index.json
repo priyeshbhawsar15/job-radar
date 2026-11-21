@@ -1,0 +1,143 @@
+{
+ "GET https://api.ashbyhq.com/posting-api/job-board/camunda?includeCompensation=true": {
+  "file": "47e35abf894eaa35",
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7955601002": {
+  "file": "734431db283d2681",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8439350002": {
+  "file": "c8d5ab3d412967aa",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/druva/jobs/7679725002": {
+  "file": "3d5ea5f9bbf92105",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/druva/jobs/8720275002": {
+  "file": "66df56fce8d9ae63",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/groww/jobs/4528370101": {
+  "file": "579f4d9ac8ba5ee4",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs/4740737005": {
+  "file": "cd96b33b5ab592eb",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs/4751768005": {
+  "file": "94b406a2269a4865",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/sourcegraph91/jobs/4621149004": {
+  "file": "1ecd90443fa85b9f",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://careers.tesco.com/en_GB/careers/JobDetail/Domain-Architect/183234": {
+  "file": "a5282fbe1eeb8d4c",
+  "headers": {
+   "content-type": "text/html;charset=UTF-8"
+  },
+  "status": 200
+ },
+ "GET https://careers.tesco.com/en_GB/careers/JobDetail/Technical-Programme-Manager-Cyber/190974": {
+  "file": "6300a4264e154aca",
+  "headers": {
+   "content-type": "text/html;charset=UTF-8"
+  },
+  "status": 200
+ },
+ "GET https://jiostar.wd102.myworkdayjobs.com/wday/cxs/jiostar/JioStar/job/Bengaluru--We-Work/Senior-Software-Development-Engineer_JR11942": {
+  "file": "6afb7cdd217e5876",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://jobs.apple.com/en-in/details/200692176-0321/cellular-5g-4g-physical-layer-firmware-engineer?team=HRDWR": {
+  "file": "cac0a6fd88a1bd67",
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "status": 200
+ },
+ "GET https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832": {
+  "file": "f98e4e67d3ef678e",
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "status": 200
+ },
+ "GET https://prod-warmachine.talent500.co/api/jobs/engineersoftware-java-fullstack-hyderabad-T500-30251/": {
+  "file": "ad9d8353ca58ec6f",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://prod-warmachine.talent500.co/api/jobs/manager-data-engineering-hyderabad-T500-30708/": {
+  "file": "015081e388f49b19",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://prod-warmachine.talent500.co/api/jobs/senior-quality-engineer-i-performance-testing-hyderabad-T500-30468/": {
+  "file": "e9a3d90fda2cca3e",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/STAFF--SOFTWARE-ENGINEER_R-2493947": {
+  "file": "ebd3093d9d4aab3a",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "status": 200
+ },
+ "GET https://www.amazon.jobs/en/jobs/10605163": {
+  "file": "6455e54fa8240eef",
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "location": "https://www.amazon.jobs/en/jobs/10605163/software-development-manager-aws-dynamodb"
+  },
+  "status": 302
+ },
+ "GET https://www.amazon.jobs/en/jobs/10605163/software-development-manager-aws-dynamodb": {
+  "file": "4ebc3674e92b31a3",
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "status": 200
+ }
+}

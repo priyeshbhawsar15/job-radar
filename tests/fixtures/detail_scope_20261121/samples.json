@@ -1,0 +1,249 @@
+[
+ {
+  "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/STAFF--SOFTWARE-ENGINEER_R-2493947",
+  "title": "STAFF, SOFTWARE ENGINEER",
+  "company": "Walmart",
+  "board": "Walmart",
+  "family": "workday",
+  "cfg": {
+   "target_url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal?timeType=b181d8271e36017533d4ca68eee44f00&jobFamilyGroup=e83ebdbd2a0a01e7e1477a8948e904c6&locationCountry=c4f78be1a8f14da0ab49ce1162348a5e&jobFamily=e83ebdbd2a0a01e6af60e95a47e972c4",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "http_status"
+ },
+ {
+  "url": "https://jobs.mattel.com/en/job/hyderabad/software-engineer-retail-pos-and-payments-operations/2015/103504738832",
+  "title": "Software Engineer - Retail, POS &amp; Payments Operations Hyderabad, Telangana 11/19/2026",
+  "company": "Mattel",
+  "board": "Mattel",
+  "family": "custom",
+  "cfg": {
+   "target_url": "https://jobs.mattel.com/en/search-jobs/software/Hyderabad%2C+Telangana/2015/1/4/1269750-1254788-1269844-1269843/17x38405/78x45636/35/2",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "identity_mismatch"
+ },
+ {
+  "url": "https://job-boards.eu.greenhouse.io/groww/jobs/4528370101",
+  "title": "Relationship Manager",
+  "company": "Groww",
+  "board": "Groww",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.eu.greenhouse.io/groww"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://jobs.apple.com/en-in/details/200692176-0321/cellular-5g-4g-physical-layer-firmware-engineer?team=HRDWR",
+  "title": "Cellular 5G /4G Physical Layer Firmware Engineer",
+  "company": "Apple",
+  "board": "Apple",
+  "family": "apple_jobs",
+  "cfg": {
+   "target_url": "https://jobs.apple.com/en-in/search?search=Software&sort=newest&location=bangalore-metro-BANG",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "invalid_detail_url"
+ },
+ {
+  "url": "https://jiostar.wd102.myworkdayjobs.com/en-US/JioStar/job/Bengaluru--We-Work/Senior-Software-Development-Engineer_JR11942",
+  "title": "Senior Software Development Engineer",
+  "company": "JioStar",
+  "board": "JioStar",
+  "family": "workday",
+  "cfg": {
+   "target_url": "https://jiostar.wd102.myworkdayjobs.com/en-US/JioStar?source=jobfound.org&jobFamilyGroup=8df5dc1586541000539b236955f10000",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4740737005",
+  "title": "Group Manager, Banking Alliance",
+  "company": "Razorpay",
+  "board": "Razorpay",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited?departments%5B%5D=4024806005"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://careers.tesco.com/en_GB/careers/JobDetail/Technical-Programme-Manager-Cyber/190974",
+  "title": "Technical Programme Manager Cyber",
+  "company": "Tesco",
+  "board": "Tesco",
+  "family": "avature",
+  "cfg": {
+   "target_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/?748_location_place=Bengaluru,%20Karnataka,%20India&748_location_radius=200&748_location_coordinates=[12.98,77.59]&12328=[587056]&12328_format=25911&59964=[4196244]&59964_format=26080&listFilterMode=1&jobSort=postedDate&jobSortDirection=ASC&jobRecordsPerPage=10&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "identity_mismatch"
+ },
+ {
+  "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/4621149004",
+  "title": "Join our Talent Community to learn about future job opportunities!",
+  "company": "Sourcegraph",
+  "board": "Sourcegraph",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://boards-api.greenhouse.io/v1/boards/sourcegraph91/jobs?content=true"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://jobs.ashbyhq.com/camunda/89fb70ec-afbe-475b-a5d8-c2268ee4d7fd",
+  "title": "Account Development Representative - Future Openings Talent Pool",
+  "company": "Camunda",
+  "board": "Camunda",
+  "family": "ashby",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://jobs.ashbyhq.com/camunda"
+  },
+  "err": "future_pool"
+ },
+ {
+  "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751768005",
+  "title": "Product Manager II",
+  "company": "Razorpay",
+  "board": "Razorpay",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited?departments%5B%5D=4024806005"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002",
+  "title": "Sr Software Engineer - Backend",
+  "company": "Databricks",
+  "board": "Databricks",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/databricks"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://talent500.com/jobs/mcdonaldsindia/manager-data-engineering-hyderabad-T500-30708/",
+  "title": "Manager, Data Engineering",
+  "company": "McDonalds in India",
+  "board": "McD",
+  "family": "talent500",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://talent500.com/joblist/?company=McDonalds+in+India&sort_by_created_date=1&offset=0&limit=20"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002",
+  "title": "Senior Staff Software Engineer",
+  "company": "Druva",
+  "board": "Druva",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/druva"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://talent500.com/jobs/t-mobile/engineersoftware-java-fullstack-hyderabad-T500-30251/",
+  "title": "Engineer, Software",
+  "company": "TMUS Global Solutions",
+  "board": "TMUS",
+  "family": "talent500",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://talent500.com/joblist/?company=TMUS+Global+Solutions&sort_by_created_date=1&offset=0&limit=20"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002",
+  "title": "Senior Staff Software Engineer- Search Quality",
+  "company": "Databricks",
+  "board": "Databricks",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/databricks"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://talent500.com/jobs/marriott-tech-accelerator/senior-quality-engineer-i-performance-testing-hyderabad-T500-30468/",
+  "title": "Senior Quality Engineer I",
+  "company": "Marriott Tech Accelerator",
+  "board": "Marriott Tech",
+  "family": "talent500",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://talent500.com/joblist/?company=Marriott+Tech+Accelerator&sort_by_created_date=1&offset=0&limit=20"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://careers.tesco.com/en_GB/careers/JobDetail/Domain-Architect/183234",
+  "title": "Domain Architect",
+  "company": "Tesco",
+  "board": "Tesco",
+  "family": "avature",
+  "cfg": {
+   "target_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/?748_location_place=Bengaluru,%20Karnataka,%20India&748_location_radius=200&748_location_coordinates=[12.98,77.59]&12328=[587056]&12328_format=25911&59964=[4196244]&59964_format=26080&listFilterMode=1&jobSort=postedDate&jobSortDirection=ASC&jobRecordsPerPage=10&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://www.amazon.jobs/en/jobs/10605163",
+  "title": "Software Development Manager, AWS DynamoDB",
+  "company": "Amazon",
+  "board": "Amazon",
+  "family": "amazon_jobs",
+  "cfg": {
+   "target_url": "https://www.amazon.jobs/en/search?offset=0&result_limit=10&sort=recent&category[]=software-development&distanceType=Mi&radius=24km&latitude=&longitude=&loc_group_id=&loc_query=India&base_query=software&city=&country=IND&region=&county=&query_options=&",
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *"
+  },
+  "err": "description_invalid"
+ },
+ {
+  "url": "https://www.druva.com/why-druva/explore/careers/jobs/7679725002/?gh_jid=7679725002",
+  "title": "Join Druva's Talent Community",
+  "company": "Druva",
+  "board": "Druva",
+  "family": "greenhouse",
+  "cfg": {
+   "max_pages": 3,
+   "schedule_cron": "0 */6 * * *",
+   "target_url": "https://job-boards.greenhouse.io/druva"
+  },
+  "err": "description_invalid"
+ }
+]

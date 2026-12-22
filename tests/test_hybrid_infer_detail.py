@@ -23,7 +23,7 @@ Qualifications & Requirements:
 async def test_infer_fallback_success_merges_fields(monkeypatch):
     monkeypatch.setattr(settings, "JOBOPS_ENDPOINT", "http://jobops.test:3005")
     monkeypatch.setattr(settings, "JOBOPS_USERNAME", "jobops-user")
-    monkeypatch.setattr(settings, "JOBOPS_PASSWORD", "REDACTED_ROTATE_BEFORE_USE")
+    monkeypatch.setattr(settings, "JOBOPS_PASSWORD", "fixture-only-not-a-credential")
 
     sample_html = f"<html><body><h1>Senior Developer</h1><p>{LONG_VALID_JD}</p></body></html>"
 

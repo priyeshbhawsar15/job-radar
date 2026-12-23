@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     JOBOPS_USERNAME: Optional[str] = None
     JOBOPS_PASSWORD: Optional[str] = None
     HANDOFF_ENABLED: bool = False
+    DISCORD_WEBHOOK_URL: Optional[str] = None
+
+    # Shared secret injected by Caddy after browser auth; Settings API is closed when unset.
+    JOB_RADAR_PROXY_TOKEN: Optional[str] = None
 
     SETTINGS_FILE_PATH: Optional[str] = None
 

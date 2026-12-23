@@ -10,9 +10,9 @@ interface AppSettings {
   handoff_enabled: boolean;
   jobops_endpoint: string | null;
   jobops_username: string | null;
-  jobops_password: string | null;
+  jobops_password_configured: boolean;
   discord_webhook_enabled: boolean;
-  discord_webhook_url: string;
+  discord_webhook_url_configured: boolean;
   global_browser_concurrency: number;
   jobops_import_batch_size: number;
   next_scheduled_run_at?: string | null;
@@ -34,7 +34,6 @@ export const Settings: React.FC = () => {
   const [anchorTime, setAnchorTime] = useState<string>('18:00');
   const [selectedBoardIds, setSelectedBoardIds] = useState<string[]>([]);
   const [handoffEnabled, setHandoffEnabled] = useState<boolean>(false);
-  const [jobopsEndpoint, setJobopsEndpoint] = useState<string>('');
   const [jobopsUsername, setJobopsUsername] = useState<string>('');
   const [jobopsPassword, setJobopsPassword] = useState<string>('');
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('idle');
@@ -63,11 +62,8 @@ export const Settings: React.FC = () => {
           setAnchorTime(settingsData.scheduler_anchor_time || '18:00');
           setSelectedBoardIds(settingsData.selected_board_ids || []);
           setHandoffEnabled(settingsData.handoff_enabled);
-          setJobopsEndpoint(settingsData.jobops_endpoint || '');
           setJobopsUsername(settingsData.jobops_username || '');
-          setJobopsPassword(settingsData.jobops_password || '');
           setDiscordWebhookEnabled(settingsData.discord_webhook_enabled || false);
-          setDiscordWebhookUrl(settingsData.discord_webhook_url || '');
           setGlobalBrowserConcurrency(settingsData.global_browser_concurrency || 10);
           setJobopsImportBatchSize(settingsData.jobops_import_batch_size || 50);
         }
@@ -98,11 +94,11 @@ export const Settings: React.FC = () => {
         scheduler_anchor_time: anchorTime,
         selected_board_ids: selectedBoardIds,
         handoff_enabled: handoffEnabled,
-        jobops_endpoint: jobopsEndpoint || null,
         jobops_username: jobopsUsername || null,
+        // Write-only secrets: null keeps the value already configured on the server.
         jobops_password: jobopsPassword || null,
         discord_webhook_enabled: discordWebhookEnabled,
-        discord_webhook_url: discordWebhookUrl,
+        discord_webhook_url: discordWebhookUrl || null,
         global_browser_concurrency: globalBrowserConcurrency,
         jobops_import_batch_size: jobopsImportBatchSize,
       }),
@@ -123,6 +119,8 @@ export const Settings: React.FC = () => {
           return;
         }
         setSettings(data);
+        setJobopsPassword('');
+        setDiscordWebhookUrl('');
         setSavedMsg(true);
         setTimeout(() => setSavedMsg(false), 3000);
       })
@@ -131,15 +129,7 @@ export const Settings: React.FC = () => {
 
   const handleTestConnection = () => {
     setConnectionStatus('testing');
-    fetch('/api/v1/settings/test-jobops', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        jobops_endpoint: jobopsEndpoint,
-        jobops_username: jobopsUsername,
-        jobops_password: jobopsPassword,
-      }),
-    })
+    fetch('/api/v1/settings/test-jobops', { method: 'POST' })
       .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok) {
@@ -154,11 +144,7 @@ export const Settings: React.FC = () => {
   const handleTestWebhook = () => {
     setWebhookTestStatus('testing');
     setWebhookTestMessage('');
-    fetch('/api/v1/settings/test-discord-webhook', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ discord_webhook_url: discordWebhookUrl }),
-    })
+    fetch('/api/v1/settings/test-discord-webhook', { method: 'POST' })
       .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok || !data.ok) {
@@ -175,8 +161,11 @@ export const Settings: React.FC = () => {
       });
   };
 
-  if (loading || !settings) {
+  if (loading) {
     return <div className="p-8 text-center text-slate-400 font-mono">Loading settings...</div>;
+  }
+  if (!settings) {
+    return <div className="p-8 text-center text-slate-400 font-mono">Settings are unavailable.</div>;
   }
 
   const statusBadge: Record<Exclude<ConnectionStatus, 'idle' | 'testing'>, { label: string; className: string }> = {
@@ -398,11 +387,14 @@ export const Settings: React.FC = () => {
             <input
               id="jobopsEndpoint"
               type="text"
-              value={jobopsEndpoint}
-              onChange={(e) => setJobopsEndpoint(e.target.value)}
-              placeholder="http://localhost:3005"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-mono text-xs focus:outline-hidden focus:ring-2 focus:ring-teal-500"
+              value={settings.jobops_endpoint || ''}
+              readOnly
+              placeholder="Not configured"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 font-mono text-xs focus:outline-hidden"
             />
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Managed by server configuration (JOBOPS_ENDPOINT).
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -428,9 +420,15 @@ export const Settings: React.FC = () => {
                 type="password"
                 value={jobopsPassword}
                 onChange={(e) => setJobopsPassword(e.target.value)}
-                placeholder="••••••••"
+                autoComplete="new-password"
+                placeholder={settings.jobops_password_configured ? 'Configured' : 'Not configured'}
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-mono text-xs focus:outline-hidden focus:ring-2 focus:ring-teal-500"
               />
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                {settings.jobops_password_configured
+                  ? 'A password is configured. Leave blank to keep it.'
+                  : 'No password is configured.'}
+              </p>
             </div>
           </div>
 
@@ -476,6 +474,9 @@ export const Settings: React.FC = () => {
               </span>
             )}
           </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Tests the saved server settings. Save any changes first.
+          </p>
         </section>
 
         <section className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
@@ -511,19 +512,27 @@ export const Settings: React.FC = () => {
             </label>
             <input
               id="discordWebhookUrl"
-              type="text"
+              type="password"
               value={discordWebhookUrl}
               onChange={(e) => setDiscordWebhookUrl(e.target.value)}
-              placeholder="https://discord.com/api/webhooks/..."
+              autoComplete="new-password"
+              placeholder={
+                settings.discord_webhook_url_configured ? 'Configured' : 'https://discord.com/api/webhooks/...'
+              }
               className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-mono text-xs focus:outline-hidden focus:ring-2 focus:ring-teal-500"
             />
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {settings.discord_webhook_url_configured
+                ? 'A webhook is configured. Leave blank to keep it. Tests use the saved webhook.'
+                : 'No webhook is configured. Save one before testing.'}
+            </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleTestWebhook}
-              disabled={webhookTestStatus === 'testing' || !discordWebhookUrl}
+              disabled={webhookTestStatus === 'testing' || !settings.discord_webhook_url_configured}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
             >
               <Send className="w-4 h-4" />

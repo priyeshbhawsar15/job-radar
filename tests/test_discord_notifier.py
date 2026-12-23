@@ -3,6 +3,7 @@ import pytest
 from unittest.mock import AsyncMock, patch
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from job_radar.config import settings as app_config
 from job_radar.db.models.board import Board
 from job_radar.db.models.candidate import CandidateJob, RunCandidate
 from job_radar.db.models.handoff import HandoffOutbox
@@ -14,6 +15,7 @@ from job_radar.services import discord_notifier, settings_store
 def isolated_settings_file(tmp_path, monkeypatch):
     path = tmp_path / "app_settings.json"
     monkeypatch.setattr(settings_store, "DEFAULT_CONFIG_PATH", path)
+    monkeypatch.setattr(app_config, "DISCORD_WEBHOOK_URL", None)
     return path
 
 
@@ -201,3 +203,31 @@ async def test_returns_false_on_delivery_failure(db_session: AsyncSession):
         result = await discord_notifier.send_pipeline_summary_notification(pipeline_run.pipeline_id, db_session)
 
     assert result is False
+
+
+@pytest.mark.asyncio
+async def test_http_error_log_omits_webhook_url(db_session: AsyncSession, caplog):
+    url = "https://discord.com/api/webhooks/123/synthetic-hook-secret"
+    _enable_webhook(url)
+    pipeline_run = await _make_pipeline_run(db_session)
+
+    mock_response = httpx.Response(status_code=404, request=httpx.Request("POST", url))
+    with patch("job_radar.services.discord_notifier.httpx.AsyncClient.post", new=AsyncMock(return_value=mock_response)):
+        result = await discord_notifier.send_pipeline_summary_notification(pipeline_run.pipeline_id, db_session)
+
+    assert result is False
+    assert "HTTP 404" in caplog.text
+    assert "synthetic-hook-secret" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_refuses_non_discord_destination(db_session: AsyncSession, caplog):
+    _enable_webhook("https://evil.test/api/webhooks/123/abc")
+    pipeline_run = await _make_pipeline_run(db_session)
+
+    with patch("job_radar.services.discord_notifier.httpx.AsyncClient.post", new=AsyncMock()) as mock_post:
+        result = await discord_notifier.send_pipeline_summary_notification(pipeline_run.pipeline_id, db_session)
+
+    assert result is False
+    mock_post.assert_not_called()
+    assert "evil.test" not in caplog.text

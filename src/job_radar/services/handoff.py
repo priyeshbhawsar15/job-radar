@@ -48,7 +48,9 @@ class JobOpsClient:
 
     def __init__(self, endpoint: Optional[str] = None, username: Optional[str] = None, password: Optional[str] = None):
         stored = load_settings()
-        raw_ep = endpoint or stored.jobops_endpoint or settings.JOBOPS_ENDPOINT or "http://localhost:3005"
+        # The destination is server config only; a stored endpoint is never trusted with credentials.
+        pinned_ep = settings.JOBOPS_ENDPOINT or "http://localhost:3005"
+        raw_ep = endpoint or pinned_ep
         self.base_endpoint = raw_ep.rstrip("/")
         if self.base_endpoint.endswith("/api/manual-jobs/import-discovered"):
             self.import_endpoint = self.base_endpoint
@@ -59,8 +61,11 @@ class JobOpsClient:
         else:
             self.import_endpoint = f"{self.base_endpoint}/api/manual-jobs/import-discovered"
 
-        self.username = username or stored.jobops_username or settings.JOBOPS_USERNAME
-        self.password = password or stored.jobops_password or settings.JOBOPS_PASSWORD
+        self.username = username
+        self.password = password
+        if raw_ep.rstrip("/") == pinned_ep.rstrip("/"):
+            self.username = username or stored.jobops_username or settings.JOBOPS_USERNAME
+            self.password = password or stored.jobops_password or settings.JOBOPS_PASSWORD
         self._token: Optional[str] = None
 
     async def _ensure_token(self, client: httpx.AsyncClient) -> Optional[str]:
@@ -78,7 +83,7 @@ class JobOpsClient:
                     self._token = data["data"]["token"]
                     return self._token
         except Exception as exc:
-            logger.warning(f"JobOps authentication failed: {exc}")
+            logger.warning(f"JobOps authentication failed: {type(exc).__name__}")
         return None
 
     async def push_candidate(self, candidate_data: Dict[str, Any]) -> bool:
@@ -88,7 +93,7 @@ class JobOpsClient:
             logger.warning("JobOps handoff disabled in settings. Refusing outbound dispatch call.")
             raise RuntimeError("JobOps handoff is disabled in settings.")
 
-        async with httpx.AsyncClient(timeout=15.0) as client:
+        async with httpx.AsyncClient(timeout=15.0, follow_redirects=False) as client:
             token = await self._ensure_token(client)
             headers = {}
             if token:

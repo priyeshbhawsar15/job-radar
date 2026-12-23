@@ -19,6 +19,19 @@ def isolated_settings_file(tmp_path, monkeypatch):
     return path
 
 
+@pytest.fixture
+def client(client, monkeypatch):
+    """The shared client, authenticated as the reverse proxy."""
+    monkeypatch.setattr(app_config, "JOB_RADAR_PROXY_TOKEN", "synthetic-proxy-token")
+    client.headers["X-Radar-Proxy-Token"] = "synthetic-proxy-token"
+    return client
+
+
+@pytest.fixture
+def mock_jobops_endpoint(monkeypatch):
+    monkeypatch.setattr(app_config, "JOBOPS_ENDPOINT", "http://mock-jobops.local")
+
+
 @pytest.mark.asyncio
 async def test_get_settings_returns_defaults(client: AsyncClient):
     resp = await client.get("/api/v1/settings")
@@ -97,7 +110,6 @@ async def test_patch_settings_updates_and_persists(client: AsyncClient, isolated
             "scheduler_interval_hours": 12,
             "selected_board_ids": ["board-google", "board-meta"],
             "handoff_enabled": True,
-            "jobops_endpoint": "http://jobops.test:3005",
         },
     )
     assert resp.status_code == 200
@@ -106,7 +118,6 @@ async def test_patch_settings_updates_and_persists(client: AsyncClient, isolated
     assert data["scheduler_interval_hours"] == 12
     assert data["selected_board_ids"] == ["board-google", "board-meta"]
     assert data["handoff_enabled"] is True
-    assert data["jobops_endpoint"] == "http://jobops.test:3005"
 
     assert isolated_settings_file.exists()
     persisted = json.loads(isolated_settings_file.read_text())
@@ -177,9 +188,7 @@ def _login_post_patch(mock_response=None, side_effect=None):
 
 
 @pytest.mark.asyncio
-async def test_test_jobops_endpoint_connected(client: AsyncClient):
-    await client.patch("/api/v1/settings", json={"jobops_endpoint": "http://mock-jobops.local"})
-
+async def test_test_jobops_endpoint_connected(client: AsyncClient, mock_jobops_endpoint):
     mock_response = httpx.Response(
         status_code=200,
         json={"ok": True, "data": {"token": "abc123"}},
@@ -196,9 +205,7 @@ async def test_test_jobops_endpoint_connected(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_test_jobops_endpoint_ok_without_token_is_unreachable(client: AsyncClient):
-    await client.patch("/api/v1/settings", json={"jobops_endpoint": "http://mock-jobops.local"})
-
+async def test_test_jobops_endpoint_ok_without_token_is_unreachable(client: AsyncClient, mock_jobops_endpoint):
     mock_response = httpx.Response(
         status_code=200,
         json={"ok": True},
@@ -214,41 +221,7 @@ async def test_test_jobops_endpoint_ok_without_token_is_unreachable(client: Asyn
 
 
 @pytest.mark.asyncio
-async def test_test_jobops_endpoint_uses_request_payload_over_stored(client: AsyncClient):
-    await client.patch("/api/v1/settings", json={"jobops_endpoint": "http://stored.local"})
-
-    mock_response = httpx.Response(
-        status_code=200,
-        json={"ok": True, "data": {"token": "abc123"}},
-        request=httpx.Request("POST", "http://override.local/api/auth/login"),
-    )
-
-    seen_urls = []
-
-    async def _fake_post(self, url, *args, **kwargs):
-        if "override.local" in str(url):
-            seen_urls.append(str(url))
-            return mock_response
-        return await _ORIGINAL_ASYNC_CLIENT_POST(self, url, *args, **kwargs)
-
-    with patch("job_radar.api.v1.settings.httpx.AsyncClient.post", new=_fake_post):
-        resp = await client.post(
-            "/api/v1/settings/test-jobops",
-            json={
-                "jobops_endpoint": "http://override.local",
-                "jobops_username": "user",
-                "jobops_password": "pass",
-            },
-        )
-    assert resp.status_code == 200
-    assert resp.json()["status"] == "connected"
-    assert seen_urls == ["http://override.local/api/auth/login"]
-
-
-@pytest.mark.asyncio
-async def test_test_jobops_endpoint_unauthorized(client: AsyncClient):
-    await client.patch("/api/v1/settings", json={"jobops_endpoint": "http://mock-jobops.local"})
-
+async def test_test_jobops_endpoint_unauthorized(client: AsyncClient, mock_jobops_endpoint):
     mock_response = httpx.Response(
         status_code=401,
         json={"ok": False},
@@ -265,9 +238,7 @@ async def test_test_jobops_endpoint_unauthorized(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_test_jobops_endpoint_unreachable(client: AsyncClient):
-    await client.patch("/api/v1/settings", json={"jobops_endpoint": "http://mock-jobops.local"})
-
+async def test_test_jobops_endpoint_unreachable(client: AsyncClient, mock_jobops_endpoint):
     with patch(
         "job_radar.api.v1.settings.httpx.AsyncClient.post",
         new=_login_post_patch(side_effect=httpx.ConnectError("connection refused")),

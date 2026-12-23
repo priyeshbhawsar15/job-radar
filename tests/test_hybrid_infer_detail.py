@@ -28,6 +28,7 @@ async def test_infer_fallback_success_merges_fields(monkeypatch):
     sample_html = f"<html><body><h1>Senior Developer</h1><p>{LONG_VALID_JD}</p></body></html>"
 
     async def mock_post(url, **kwargs):
+        assert kwargs["follow_redirects"] is False
         resp = MagicMock()
         if "/api/auth/login" in url:
             resp.status_code = 200

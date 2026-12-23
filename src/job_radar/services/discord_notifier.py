@@ -10,6 +10,7 @@ from job_radar.db.models.board import Board
 from job_radar.db.models.candidate import RunCandidate
 from job_radar.db.models.handoff import HandoffOutbox
 from job_radar.db.models.run import BoardRun, PipelineRun
+from job_radar.services.discord_webhook import effective_discord_webhook_url, is_valid_discord_webhook_url
 from job_radar.services.settings_store import load_settings
 
 logger = logging.getLogger(__name__)
@@ -20,7 +21,11 @@ COLOR_ERROR = 0xEF4444
 
 async def send_pipeline_summary_notification(pipeline_id: str, db_session: AsyncSession) -> bool:
     stored = load_settings()
-    if not stored.discord_webhook_enabled or not stored.discord_webhook_url:
+    webhook_url = effective_discord_webhook_url(stored)
+    if not stored.discord_webhook_enabled or not webhook_url:
+        return False
+    if not is_valid_discord_webhook_url(webhook_url):
+        logger.warning("Configured Discord webhook is not a valid Discord webhook URL; notification skipped.")
         return False
 
     result = await db_session.execute(
@@ -111,11 +116,13 @@ async def send_pipeline_summary_notification(pipeline_id: str, db_session: Async
     payload = {"embeds": [embed]}
 
     try:
-        async with httpx.AsyncClient(timeout=10.0) as http_client:
-            response = await http_client.post(stored.discord_webhook_url, json=payload)
+        async with httpx.AsyncClient(timeout=10.0, follow_redirects=False) as http_client:
+            response = await http_client.post(webhook_url, json=payload)
             response.raise_for_status()
     except httpx.HTTPError as exc:
-        logger.warning("Failed to deliver Discord pipeline summary notification: %s", exc)
+        # Exception text can contain the webhook URL, so log only its type/status.
+        reason = f"HTTP {exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError) else type(exc).__name__
+        logger.warning("Failed to deliver Discord pipeline summary notification: %s", reason)
         return False
 
     return True

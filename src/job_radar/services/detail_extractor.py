@@ -579,6 +579,7 @@ class DetailExtractor:
                         "password": settings.JOBOPS_PASSWORD,
                     },
                     timeout=15.0,
+                    follow_redirects=False,
                 )
                 if login_resp.status_code == 200:
                     login_data = login_resp.json()
@@ -589,7 +590,7 @@ class DetailExtractor:
                     if token:
                         headers["Authorization"] = f"Bearer {token}"
             except Exception as e:
-                logger.info(f"Job Ops auth login failed: {e}")
+                logger.info(f"Job Ops auth login failed: {type(e).__name__}")
 
         try:
             resp = await client.post(
@@ -597,9 +598,10 @@ class DetailExtractor:
                 json={"jobDescription": stripped_text},
                 headers=headers,
                 timeout=45.0,
+                follow_redirects=False,
             )
         except Exception as e:
-            logger.info(f"Job Ops infer fallback request failed: {e}")
+            logger.info(f"Job Ops infer fallback request failed: {type(e).__name__}")
             return None
 
         if resp.status_code != 200:

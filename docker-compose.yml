@@ -8,7 +8,7 @@ services:
     ports:
       - "18080:18080"
     environment:
-      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-jobradar}:${POSTGRES_PASSWORD:-jobradar_secret}@job-radar-postgres:5432/${POSTGRES_DB:-job_radar}
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-jobradar}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in an untracked .env}@job-radar-postgres:5432/${POSTGRES_DB:-job_radar}
       - BROWSER_SERVICE_URL=ws://job-radar-browser:3013
       - HANDOFF_ENABLED=${HANDOFF_ENABLED:-false}
       - JOBOPS_ENDPOINT=${JOBOPS_ENDPOINT:-}
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-jobradar}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobradar_secret}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in an untracked .env}
       POSTGRES_DB: ${POSTGRES_DB:-job_radar}
     volumes:
       - postgres-data:/var/lib/postgresql/data

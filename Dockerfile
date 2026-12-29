@@ -11,7 +11,7 @@ COPY ui/ ./
 RUN npm run build
 
 # Stage 2: Production Python Backend
-FROM python:3.11-slim AS runner
+FROM python:3.15-slim AS runner
 WORKDIR /app
 
 # Install system dependencies
